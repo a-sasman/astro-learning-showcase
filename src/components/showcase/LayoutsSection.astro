@@ -1,0 +1,156 @@
+---
+import ShowcaseEntry from './ShowcaseEntry.astro';
+import ShowcaseImagePanel from './ShowcaseImagePanel.astro';
+import ShowcaseSectionHeader from './ShowcaseSectionHeader.astro';
+---
+
+<section id="layouts" data-showcase-panel class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <ShowcaseSectionHeader
+    eyebrow="Layouts"
+    title="Browsable layout references for premium digital learning pages."
+    description="Each example focuses on one reusable course structure with a clear name, short explanation, and visual preview."
+  />
+
+  <div class="mt-10 space-y-10">
+    <ShowcaseEntry
+      title="Hero Section with Image and Text"
+      description="A premium opening layout that pairs one strong image with a focused course message and a small supporting action area."
+      whenToUse="Use for course openings, module starts, campaign-style learning launches, or any page that needs a strong first impression."
+    >
+      <ShowcaseImagePanel
+        eyebrow="Hero section"
+        title="Editorial opening with image, headline, and calm spacing."
+        caption="Premium placeholder visual ready to be replaced with AI-generated course artwork."
+        minHeight="24rem"
+      />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Split Image / Text Section"
+      description="A balanced two-column structure that lets a visual scene and a concise explanation work together without feeling overly boxed."
+      whenToUse="Use for concept explanation, expert framing, product story sections, or any content that benefits from visual context."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(18rem,0.98fr)] lg:items-center">
+        <ShowcaseImagePanel
+          eyebrow="Visual panel"
+          title="Portrait, environment, or product scene"
+          caption="AI-ready placeholder art"
+          minHeight="20rem"
+        />
+        <div class="space-y-4 px-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Preview notes</p>
+          <h4 class="text-2xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">One side teaches. One side sets the tone.</h4>
+          <p class="leading-8 text-[var(--text-muted)]">
+            This layout keeps the explanation compact while the image does more of the atmosphere-building work.
+          </p>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Editorial Text Layout"
+      description="A typography-led page structure for longer-form learning content, reflection, or guidance without relying on heavy card treatments."
+      whenToUse="Use for leadership content, policy explainers, onboarding guidance, reflective reading, and content that needs strong readability."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)]">
+        <div class="space-y-3 border-l border-[var(--border)] pl-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Typography pairing</p>
+          <p class="text-4xl leading-none text-[var(--text-strong)]">Serif display</p>
+          <p class="text-base text-[var(--text-muted)]">with structured, readable sans-serif support text</p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="max-w-xl text-[2.15rem] font-semibold leading-tight tracking-[-0.04em] text-[var(--text-strong)]">
+            Use rhythm, hierarchy, and space to make text-heavy learning feel refined.
+          </h4>
+          <p class="max-w-2xl leading-8 text-[var(--text-muted)]">
+            The value here is not decoration. It is readability, pacing, and a more premium sense of calm across longer passages of content.
+          </p>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="rounded-[1.5rem] border border-[var(--border)] bg-white/68 p-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Lead-in</p>
+              <p class="mt-2 text-lg font-semibold text-[var(--text-strong)]">Introduce the idea clearly.</p>
+            </div>
+            <div class="rounded-[1.5rem] border border-[var(--border)] bg-white/68 p-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Pacing</p>
+              <p class="mt-2 text-lg font-semibold text-[var(--text-strong)]">Break content with visual pauses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Module Intro Layout"
+      description="A chapter-style introduction that orients the learner before the next sequence begins."
+      whenToUse="Use at the start of a lesson, module, scenario, media chapter, or assessment block."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <div class="space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Module anatomy</p>
+          <h4 class="text-3xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Frame each section like a new chapter.</h4>
+          <p class="leading-8 text-[var(--text-muted)]">
+            A short orientation line, a stronger headline, and one optional scene-setting visual create a much cleaner start than dense UI chrome.
+          </p>
+        </div>
+        <div class="rounded-[2rem] border border-[var(--border)] bg-white/72 p-6">
+          <div class="space-y-4">
+            <div class="h-3 w-24 rounded-full bg-[var(--accent-soft)]"></div>
+            <div class="h-10 w-3/4 rounded-[1rem] bg-[var(--surface-muted)]"></div>
+            <div class="h-20 rounded-[1.25rem] bg-[var(--surface-muted)]"></div>
+            <div class="h-44 rounded-[1.5rem] bg-[linear-gradient(135deg,#e7ede8,#faf6ef)]"></div>
+          </div>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Image-Led Learning Section"
+      description="A content block where the image becomes the main anchor and supporting explanation sits beside or around it."
+      whenToUse="Use for product knowledge, workplace scenarios, scene-based storytelling, or guided discovery sections."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(16rem,0.92fr)] lg:items-center">
+        <ShowcaseImagePanel
+          eyebrow="Image-led section"
+          title="Use the visual as the anchor and build the learning around it."
+          caption="Strong for scene-setting, storytelling, and exploration."
+          tone="sand"
+          minHeight="22rem"
+        />
+        <div class="space-y-3">
+          <div class="rounded-[1.5rem] border border-[var(--border)] bg-white/68 p-4">
+            <p class="text-lg font-semibold text-[var(--text-strong)]">Product launch</p>
+            <p class="mt-2 text-sm leading-7 text-[var(--text-muted)]">Reveal features, benefits, or narrative cues without flooding the page.</p>
+          </div>
+          <div class="rounded-[1.5rem] border border-[var(--border)] bg-white/68 p-4">
+            <p class="text-lg font-semibold text-[var(--text-strong)]">Workplace scene</p>
+            <p class="mt-2 text-sm leading-7 text-[var(--text-muted)]">Anchor a hotspot, branch, or visual explanation inside a believable context.</p>
+          </div>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Typography & Spacing Example"
+      description="A visual reference for how hierarchy, measure, and whitespace can make a course feel more premium and less template-driven."
+      whenToUse="Use as a system reference when shaping the overall tone of a course, academy, or premium internal learning experience."
+    >
+      <div class="rounded-[2rem] bg-[linear-gradient(180deg,#21322c,#1a2421)] p-6 text-white">
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div class="space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Hierarchy sample</p>
+            <p class="text-5xl leading-none">Meaningful spacing</p>
+            <p class="max-w-md text-base leading-8 text-white/76">
+              Give the strongest learning moments room to land. Let the interaction, image, or headline arrive without competition.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="h-3 rounded-full bg-white/14"></div>
+            <div class="h-10 rounded-[1rem] bg-white/10"></div>
+            <div class="h-24 rounded-[1.25rem] bg-white/8"></div>
+            <div class="h-40 rounded-[1.5rem] bg-white/6"></div>
+          </div>
+        </div>
+      </div>
+    </ShowcaseEntry>
+  </div>
+</section>

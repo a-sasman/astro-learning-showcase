@@ -1,0 +1,213 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../data/playground';
+import CategorySidebar from './CategorySidebar.astro';
+import InfoPanel from './InfoPanel.astro';
+import LivePreviewPanel from './LivePreviewPanel.astro';
+import Icon from '../ui/Icon.astro';
+
+const {
+  interactions,
+  contexts
+} = Astro.props as {
+  interactions: LearningInteraction[];
+  contexts: PreviewContext[];
+};
+
+const activeId = interactions[0]?.id ?? '';
+const activeContextId = contexts[0]?.id ?? '';
+---
+
+<section
+  class="space-y-6"
+  data-playground-root
+  data-default-interaction={activeId}
+  data-default-context={activeContextId}
+  style={`--playground-context:${contexts[0]?.tint}; --playground-context-soft:${contexts[0]?.softTint};`}
+>
+  <div class="lg:hidden">
+    <div class="playground-tab-scroll flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none]">
+      {
+        interactions.map((interaction) => (
+          <button
+            type="button"
+            data-interaction-trigger
+            data-interaction-target={interaction.id}
+            aria-pressed={interaction.id === activeId ? 'true' : 'false'}
+            class="playground-nav-pill theme-focusable"
+          >
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-strong)]">
+              <Icon name={interaction.icon} size={16} />
+            </span>
+            <span class="truncate">{interaction.label}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="grid items-start gap-6 xl:grid-cols-[208px_minmax(0,1fr)_280px] 2xl:grid-cols-[220px_minmax(0,1.18fr)_296px]">
+    <div class="hidden xl:block xl:sticky xl:top-24">
+      <CategorySidebar interactions={interactions} activeId={activeId} />
+    </div>
+    <div class="min-w-0">
+      <LivePreviewPanel interactions={interactions} contexts={contexts} activeId={activeId} activeContextId={activeContextId} />
+    </div>
+    <div class="min-w-0">
+      <InfoPanel interactions={interactions} contexts={contexts} activeId={activeId} activeContextId={activeContextId} />
+    </div>
+  </div>
+</section>
+
+<script>
+  const playground = document.querySelector('[data-playground-root]');
+
+  if (playground) {
+    const interactionTriggers = Array.from(playground.querySelectorAll('[data-interaction-trigger]'));
+    const previewPanels = Array.from(playground.querySelectorAll('[data-preview-panel]'));
+    const infoPanels = Array.from(playground.querySelectorAll('[data-info-panel]'));
+    const contextTriggers = Array.from(playground.querySelectorAll('[data-context-trigger]'));
+    const contextCopies = Array.from(playground.querySelectorAll('[data-context-copy]'));
+    const contextSelect = playground.querySelector('[data-context-select]');
+    const currentContextLabels = Array.from(playground.querySelectorAll('[data-current-context-label]'));
+    const defaultInteractionId = playground.getAttribute('data-default-interaction');
+    const defaultContextId = playground.getAttribute('data-default-context');
+
+    const contextMap = new Map(
+      contextTriggers.map((trigger) => [
+        trigger.getAttribute('data-context-id'),
+        {
+          label: trigger.textContent?.trim() ?? '',
+          color: trigger.getAttribute('data-context-color') ?? 'var(--accent)',
+          soft: trigger.getAttribute('data-context-soft') ?? 'var(--accent-soft)'
+        }
+      ])
+    );
+
+    const syncContextStyles = (id) => {
+      const values =
+        contextMap.get(id) ?? {
+          label: '',
+          color: 'var(--accent)',
+          soft: 'var(--accent-soft)'
+        };
+
+      playground.style.setProperty('--playground-context', values.color);
+      playground.style.setProperty('--playground-context-soft', values.soft);
+
+      currentContextLabels.forEach((label) => {
+        label.textContent = values.label;
+      });
+    };
+
+    const selectInteraction = (id, updateHash = true) => {
+      interactionTriggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-interaction-target') === id;
+        trigger.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        trigger.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+        if (trigger.getAttribute('role') === 'tab') {
+          trigger.setAttribute('tabindex', isActive ? '0' : '-1');
+        }
+      });
+
+      previewPanels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-interaction-id') !== id;
+      });
+
+      infoPanels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-interaction-id') !== id;
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', `#${id}`);
+      }
+    };
+
+    const selectContext = (id) => {
+      contextTriggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-context-id') === id;
+        trigger.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        trigger.classList.toggle('border-[var(--playground-context)]', isActive);
+        trigger.classList.toggle('bg-[var(--playground-context-soft)]', isActive);
+        trigger.classList.toggle('text-[var(--text-strong)]', isActive);
+        trigger.classList.toggle('border-[var(--border-subtle)]', !isActive);
+        trigger.classList.toggle('bg-[var(--surface-strong)]', !isActive);
+        trigger.classList.toggle('text-[var(--text-muted)]', !isActive);
+      });
+
+      contextCopies.forEach((copy) => {
+        copy.hidden = copy.getAttribute('data-context-id') !== id;
+      });
+
+      if (contextSelect && contextSelect.value !== id) {
+        contextSelect.value = id;
+      }
+
+      syncContextStyles(id);
+    };
+
+    const initialId = window.location.hash.replace('#', '');
+    const hasInitial = interactionTriggers.some((trigger) => trigger.getAttribute('data-interaction-target') === initialId);
+    selectInteraction(hasInitial ? initialId : defaultInteractionId, false);
+    selectContext(defaultContextId);
+
+    interactionTriggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-interaction-target');
+        if (id) {
+          selectInteraction(id);
+        }
+      });
+
+      trigger.addEventListener('keydown', (event) => {
+        const { key } = event;
+
+        if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) {
+          return;
+        }
+
+        event.preventDefault();
+
+        let nextIndex = index;
+
+        if (key === 'Home') nextIndex = 0;
+        if (key === 'End') nextIndex = interactionTriggers.length - 1;
+        if (key === 'ArrowDown' || key === 'ArrowRight') nextIndex = (index + 1) % interactionTriggers.length;
+        if (key === 'ArrowUp' || key === 'ArrowLeft') nextIndex = (index - 1 + interactionTriggers.length) % interactionTriggers.length;
+
+        const nextTrigger = interactionTriggers[nextIndex];
+        nextTrigger.focus();
+        const id = nextTrigger.getAttribute('data-interaction-target');
+        if (id) {
+          selectInteraction(id);
+        }
+      });
+    });
+
+    contextTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-context-id');
+        if (id) {
+          selectContext(id);
+        }
+      });
+    });
+
+    if (contextSelect) {
+      contextSelect.addEventListener('change', (event) => {
+        const target = event.currentTarget;
+        if (target instanceof HTMLSelectElement) {
+          selectContext(target.value);
+        }
+      });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const id = window.location.hash.replace('#', '');
+      const exists = interactionTriggers.some((trigger) => trigger.getAttribute('data-interaction-target') === id);
+      if (exists) {
+        selectInteraction(id, false);
+      }
+    });
+  }
+</script>

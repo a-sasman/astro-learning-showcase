@@ -1,0 +1,671 @@
+---
+import Badge from '../ui/Badge.astro';
+import Icon from '../ui/Icon.astro';
+
+const simulationFlow = {
+  start: {
+    stage: 'Round 1 of 3',
+    round: 1,
+    tone: 'neutral',
+    customerLine: "I'm not sure if this upgrade is right for our team.",
+    customerMood: 'curious',
+    customerMoodLabel: 'Curious',
+    customerStatus: 'Interested, but cautious about effort and team adoption.',
+    employeeMood: 'steady',
+    employeeMoodLabel: 'Steady',
+    employeeStatus: 'Start with empathy and uncover the real need before recommending.',
+    choices: [
+      {
+        id: 'discovery',
+        label: 'Ask a discovery question',
+        spoken: 'Before we decide on an upgrade, what matters most for your team day to day?',
+        next: 'discovery-2'
+      },
+      {
+        id: 'upgrade',
+        label: 'Push the premium option',
+        spoken: 'The premium upgrade would give your team everything in one step.',
+        next: 'upgrade-2'
+      },
+      {
+        id: 'alternative',
+        label: 'Offer an alternative',
+        spoken: 'We could begin with a lighter option if that feels safer for the team.',
+        next: 'alternative-2'
+      }
+    ]
+  },
+  nodes: {
+    'discovery-2': {
+      stage: 'Round 2 of 3',
+      round: 2,
+      tone: 'positive',
+      customerLine: "Adoption is my biggest concern. Better reporting would help, but I don't want to overwhelm the team.",
+      customerMood: 'engaged',
+      customerMoodLabel: 'Engaged',
+      customerStatus: 'The customer is opening up and giving you useful buying context.',
+      employeeMood: 'confident',
+      employeeMoodLabel: 'Consultative',
+      employeeStatus: 'Trust is building because the recommendation has not arrived too early.',
+      choices: [
+        {
+          id: 'value',
+          label: 'Map the upgrade to adoption goals',
+          spoken: 'That makes sense. The upgrade helps with reporting, and we can roll it out in a way that protects adoption.',
+          next: 'value-3'
+        },
+        {
+          id: 'oversell',
+          label: 'List premium features',
+          spoken: 'You would also get advanced dashboards, automation, and several extra features right away.',
+          next: 'oversell-3'
+        },
+        {
+          id: 'pilot',
+          label: 'Suggest a short pilot',
+          spoken: 'We can pilot it with a small group first, then expand if the team sees value.',
+          next: 'pilot-3'
+        }
+      ]
+    },
+    'upgrade-2': {
+      stage: 'Round 2 of 3',
+      round: 2,
+      tone: 'warning',
+      customerLine: "That is exactly what worries me. I don't want to pay for more than we actually need.",
+      customerMood: 'guarded',
+      customerMoodLabel: 'Guarded',
+      customerStatus: 'The customer feels pressure and is questioning the recommendation.',
+      employeeMood: 'hesitant',
+      employeeMoodLabel: 'Uneven',
+      employeeStatus: 'You need to recover trust before trying to close the sale.',
+      choices: [
+        {
+          id: 'recover',
+          label: 'Step back and clarify',
+          spoken: "That's fair. What would need to improve first for this to feel worthwhile?",
+          next: 'recover-3'
+        },
+        {
+          id: 'double',
+          label: 'Double down on premium',
+          spoken: 'It really is the strongest option if you want to future-proof the team.',
+          next: 'double-3'
+        },
+        {
+          id: 'phase',
+          label: 'Offer a phased rollout',
+          spoken: 'We can take a phased route if you would rather build confidence first.',
+          next: 'phase-3'
+        }
+      ]
+    },
+    'alternative-2': {
+      stage: 'Round 2 of 3',
+      round: 2,
+      tone: 'supportive',
+      customerLine: 'A phased option sounds safer, but I still need to justify any change to the team.',
+      customerMood: 'relieved',
+      customerMoodLabel: 'Relieved',
+      customerStatus: 'Pressure has dropped, but the customer still needs a clear reason to act.',
+      employeeMood: 'steady',
+      employeeMoodLabel: 'Helpful',
+      employeeStatus: 'You have kept the conversation open. Now connect the next step to real value.',
+      choices: [
+        {
+          id: 'success',
+          label: 'Ask what success looks like',
+          spoken: 'What would your team need to see in the first month to feel the change was worth it?',
+          next: 'success-3'
+        },
+        {
+          id: 'guided',
+          label: 'Recommend a guided pilot',
+          spoken: 'We can run a guided pilot with clear milestones so the team can evaluate it without pressure.',
+          next: 'guided-3'
+        },
+        {
+          id: 'rushed',
+          label: 'Try to close now',
+          spoken: 'If the lighter option feels safe, should we go ahead and lock it in today?',
+          next: 'rushed-3'
+        }
+      ]
+    },
+    'value-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'positive',
+      customerLine: "That feels practical. If rollout support is included, I'm comfortable moving forward with the upgrade.",
+      customerMood: 'confident',
+      customerMoodLabel: 'Ready',
+      customerStatus: "The customer can see how the purchase fits the team's reality.",
+      employeeMood: 'confident',
+      employeeMoodLabel: 'Confident',
+      employeeStatus: 'A tailored recommendation converted trust into commitment.',
+      outcome: {
+        label: 'Sale completed',
+        title: 'The customer is ready to move ahead.',
+        body: 'Discovery plus a relevant recommendation made the decision feel safe, specific, and commercially sound.'
+      }
+    },
+    'oversell-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'warning',
+      customerLine: "I'm losing confidence. This is starting to feel bigger than the problem we are trying to solve.",
+      customerMood: 'guarded',
+      customerMoodLabel: 'Guarded',
+      customerStatus: 'The customer is pulling away from the decision.',
+      employeeMood: 'hesitant',
+      employeeMoodLabel: 'Off-track',
+      employeeStatus: 'Feature volume replaced relevance, and the sale is slipping.',
+      outcome: {
+        label: 'Customer lost confidence',
+        title: 'The conversation became too heavy, too quickly.',
+        body: 'The recommendation stopped feeling tailored and started sounding like pressure, so trust dropped instead of growing.'
+      }
+    },
+    'pilot-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'supportive',
+      customerLine: "A pilot with clear support would make this easier to back internally. Let's line up the next step.",
+      customerMood: 'engaged',
+      customerMoodLabel: 'Interested',
+      customerStatus: 'The customer is willing to continue, but wants a lower-risk next step.',
+      employeeMood: 'confident',
+      employeeMoodLabel: 'Composed',
+      employeeStatus: 'You created momentum, but the decision now needs follow-through rather than a same-call close.',
+      outcome: {
+        label: 'Follow-up required',
+        title: 'The conversation stays alive with a practical next step.',
+        body: 'The customer is not ready to buy immediately, but the pilot path keeps trust high and moves the sale forward.'
+      }
+    },
+    'recover-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'supportive',
+      customerLine: 'I appreciate you resetting. Our main concern is adoption, not just features. Send me an option that reflects that.',
+      customerMood: 'relieved',
+      customerMoodLabel: 'Re-engaged',
+      customerStatus: 'Trust is partially restored, but the customer still needs proof and follow-up.',
+      employeeMood: 'steady',
+      employeeMoodLabel: 'Recovering',
+      employeeStatus: 'The recovery worked, but the sale now depends on a thoughtful next step.',
+      outcome: {
+        label: 'Follow-up required',
+        title: 'You recovered the conversation, but not the close yet.',
+        body: 'The customer is back in the discussion, though the next move now needs a more tailored recommendation and careful follow-up.'
+      }
+    },
+    'double-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'warning',
+      customerLine: "I don't think we're aligned. I'd rather pause this conversation for now.",
+      customerMood: 'guarded',
+      customerMoodLabel: 'Withdrawing',
+      customerStatus: 'The customer is stepping back from the purchase entirely.',
+      employeeMood: 'hesitant',
+      employeeMoodLabel: 'Strained',
+      employeeStatus: 'Pushing again broke trust instead of rebuilding it.',
+      outcome: {
+        label: 'Customer lost confidence',
+        title: 'The customer no longer feels understood.',
+        body: 'Doubling down on the premium path confirmed the pressure instead of addressing the real concern, so the conversation stalled.'
+      }
+    },
+    'phase-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'supportive',
+      customerLine: "A phased route feels more reasonable. Send me a simple recommendation and I'll review it with the team.",
+      customerMood: 'relieved',
+      customerMoodLabel: 'Open',
+      customerStatus: 'The customer is still considering the purchase, but needs space and a clean next step.',
+      employeeMood: 'steady',
+      employeeMoodLabel: 'Measured',
+      employeeStatus: 'You reduced pressure and kept the deal alive, but it still needs follow-up.',
+      outcome: {
+        label: 'Follow-up required',
+        title: 'The path stays open, but the decision is not closed.',
+        body: 'A phased option preserved trust and made the purchase feel safer, though the customer still needs time to review it internally.'
+      }
+    },
+    'success-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'supportive',
+      customerLine: 'If we can prove adoption and reporting quickly, I would feel much better about moving forward.',
+      customerMood: 'engaged',
+      customerMoodLabel: 'Engaged',
+      customerStatus: 'The customer is defining buying criteria rather than resisting the conversation.',
+      employeeMood: 'confident',
+      employeeMoodLabel: 'Curious',
+      employeeStatus: 'You turned hesitation into a concrete buying conversation, but the close still needs another step.',
+      outcome: {
+        label: 'Follow-up required',
+        title: 'The customer is interested, with conditions.',
+        body: 'The conversation produced clear success criteria, which is a strong sales move, but the decision still needs evidence and follow-up.'
+      }
+    },
+    'guided-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'positive',
+      customerLine: "That gives me enough confidence to move ahead with the guided rollout. Let's do it.",
+      customerMood: 'confident',
+      customerMoodLabel: 'Ready',
+      customerStatus: 'The customer feels supported and ready to commit.',
+      employeeMood: 'confident',
+      employeeMoodLabel: 'Assured',
+      employeeStatus: 'A low-risk path made the decision feel commercially sensible.',
+      outcome: {
+        label: 'Sale completed',
+        title: 'The guided path closed the gap to commitment.',
+        body: 'By lowering risk and clarifying support, the employee made the purchase feel manageable enough for the customer to say yes.'
+      }
+    },
+    'rushed-3': {
+      stage: 'Conversation outcome',
+      round: 3,
+      tone: 'warning',
+      customerLine: "I'm not ready to decide yet. That feels a little too fast for where we are.",
+      customerMood: 'guarded',
+      customerMoodLabel: 'Hesitant',
+      customerStatus: 'The customer feels pushed and is backing away from the decision.',
+      employeeMood: 'hesitant',
+      employeeMoodLabel: 'Rushed',
+      employeeStatus: 'The close came before the customer had fully bought into the why.',
+      outcome: {
+        label: 'Customer lost confidence',
+        title: 'The close arrived before the customer was ready.',
+        body: 'Even a lower-risk option can feel like pressure if the employee moves to commitment before the customer feels fully heard.'
+      }
+    }
+  }
+};
+
+const initialNode = simulationFlow.start;
+---
+
+<section id="simulation" class="theme-section-tight mx-auto max-w-[96rem] px-4 pb-20 sm:px-6 lg:px-8">
+  <div
+    class="simulation-shell theme-panel-strong rounded-[calc(var(--radius-2xl)+0.35rem)] p-5 sm:p-6 xl:p-8"
+    data-sim-root
+    data-sim-tone="neutral"
+  >
+    <div class="simulation-aura simulation-aura-primary" aria-hidden="true"></div>
+    <div class="simulation-aura simulation-aura-secondary" aria-hidden="true"></div>
+
+    <div class="max-w-3xl space-y-4" data-reveal>
+      <Badge tone="accent">Sales Simulation</Badge>
+      <div class="space-y-4">
+        <h2 class="max-w-3xl text-4xl font-semibold tracking-[-0.04em] text-[var(--text-strong)] sm:text-5xl">
+          Rehearse the conversation before the decision.
+        </h2>
+        <p class="max-w-2xl text-lg leading-8 text-[var(--text-muted)]">
+          Guide a hesitant customer through a three-round branching conversation and see how empathy, pressure, and timing shape the outcome.
+        </p>
+      </div>
+    </div>
+
+    <div class="simulation-stage-grid mt-8">
+      <aside class="simulation-character-card simulation-character-card-customer" data-sim-character-card="customer" data-mood={initialNode.customerMood}>
+        <div class="simulation-character-scene">
+          <div class="simulation-character-orb" aria-hidden="true"></div>
+          <div class="simulation-character-figure" aria-hidden="true">
+            <div class="simulation-character-head">
+              <span class="simulation-character-hair"></span>
+              <span class="simulation-character-brow simulation-character-brow-left"></span>
+              <span class="simulation-character-brow simulation-character-brow-right"></span>
+              <span class="simulation-character-eye simulation-character-eye-left"></span>
+              <span class="simulation-character-eye simulation-character-eye-right"></span>
+              <span class="simulation-character-mouth"></span>
+            </div>
+            <div class="simulation-character-neck"></div>
+            <div class="simulation-character-torso"></div>
+            <div class="simulation-character-arm simulation-character-arm-left"></div>
+            <div class="simulation-character-arm simulation-character-arm-right"></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-[var(--text-strong)]">Customer</p>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Evaluating the upgrade</p>
+            </div>
+            <span class="simulation-mood-pill" data-sim-customer-mood>{initialNode.customerMoodLabel}</span>
+          </div>
+
+          <p class="text-sm leading-7 text-[var(--text-muted)]" data-sim-customer-status>
+            {initialNode.customerStatus}
+          </p>
+
+          <p class="text-sm leading-7 text-[var(--text-strong)]" data-sim-customer-line>
+            {initialNode.customerLine}
+          </p>
+        </div>
+      </aside>
+
+      <div class="simulation-dialogue-shell">
+        <div class="simulation-topbar">
+          <div class="simulation-topbar-pill">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--accent)_14%,white)] text-[var(--accent-strong)]">
+              <Icon name="users" size={16} />
+            </span>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Scenario 01</p>
+              <p class="text-sm font-semibold text-[var(--text-strong)]">Upgrade hesitation</p>
+            </div>
+          </div>
+          <span class="simulation-stage-pill" data-sim-stage-pill>{initialNode.stage}</span>
+        </div>
+
+        <div class="simulation-rounds" aria-label="Simulation progress">
+          <span class="simulation-round-dot is-active" data-sim-step="1">1</span>
+          <span class="simulation-round-dot" data-sim-step="2">2</span>
+          <span class="simulation-round-dot" data-sim-step="3">3</span>
+        </div>
+
+        <div class="simulation-thread" data-sim-thread>
+          <article class="simulation-bubble simulation-bubble-customer">
+            <p class="simulation-bubble-label">Customer</p>
+            <p class="text-base leading-7 text-[var(--text-strong)]">{initialNode.customerLine}</p>
+          </article>
+        </div>
+
+        <div class="simulation-typing" data-sim-typing hidden aria-live="polite">
+          <span class="simulation-typing-label" data-sim-typing-label>Customer is responding</span>
+          <span class="simulation-typing-dots" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+        </div>
+
+        <div class="simulation-choice-section" data-sim-choice-section>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Choose the next response</p>
+            <p class="text-sm font-medium text-[var(--text-muted)]" data-sim-round-label>Round 1 choice</p>
+          </div>
+
+          <div class="simulation-choice-list" data-sim-choice-list role="group" aria-label="Simulation response choices">
+            {
+              initialNode.choices.map((choice, index) => (
+                <button
+                  type="button"
+                  class="simulation-choice-button theme-focusable"
+                  data-sim-choice={choice.id}
+                  data-next={choice.next}
+                  data-spoken={choice.spoken}
+                >
+                  <span class="simulation-choice-index" aria-hidden="true">{index + 1}</span>
+                  <span class="min-w-0">{choice.label}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="simulation-outcome-panel" data-sim-outcome hidden aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="simulation-outcome-kicker">Conversation result</p>
+            <span class="simulation-outcome-chip" data-sim-outcome-label>Sale completed</span>
+          </div>
+          <h3 class="mt-3 text-xl font-semibold text-[var(--text-strong)]" data-sim-outcome-title>
+            The customer is ready to move ahead.
+          </h3>
+          <p class="mt-3 leading-7 text-[var(--text-muted)]" data-sim-outcome-body>
+            Discovery plus a relevant recommendation made the decision feel safe, specific, and commercially sound.
+          </p>
+          <button type="button" class="simulation-reset-button theme-focusable mt-5" data-sim-reset>
+            Restart simulation
+          </button>
+        </div>
+      </div>
+
+      <aside class="simulation-character-card simulation-character-card-employee" data-sim-character-card="employee" data-mood={initialNode.employeeMood}>
+        <div class="simulation-character-scene">
+          <div class="simulation-character-orb" aria-hidden="true"></div>
+          <div class="simulation-character-figure" aria-hidden="true">
+            <div class="simulation-character-head">
+              <span class="simulation-character-hair"></span>
+              <span class="simulation-character-brow simulation-character-brow-left"></span>
+              <span class="simulation-character-brow simulation-character-brow-right"></span>
+              <span class="simulation-character-eye simulation-character-eye-left"></span>
+              <span class="simulation-character-eye simulation-character-eye-right"></span>
+              <span class="simulation-character-mouth"></span>
+            </div>
+            <div class="simulation-character-neck"></div>
+            <div class="simulation-character-torso"></div>
+            <div class="simulation-character-arm simulation-character-arm-left"></div>
+            <div class="simulation-character-arm simulation-character-arm-right"></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-[var(--text-strong)]">Employee guide</p>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Conversation posture</p>
+            </div>
+            <span class="simulation-mood-pill" data-sim-employee-mood>{initialNode.employeeMoodLabel}</span>
+          </div>
+
+          <p class="text-sm leading-7 text-[var(--text-muted)]" data-sim-employee-status>
+            {initialNode.employeeStatus}
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="simulation-particles" aria-hidden="true">
+      <span class="simulation-particle simulation-particle-one"></span>
+      <span class="simulation-particle simulation-particle-two"></span>
+      <span class="simulation-particle simulation-particle-three"></span>
+      <span class="simulation-particle simulation-particle-four"></span>
+      <span class="simulation-particle simulation-particle-five"></span>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ simulationFlow }}>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const createBubble = (role, text) => {
+    const bubble = document.createElement('article');
+    bubble.className = `simulation-bubble ${role === 'employee' ? 'simulation-bubble-employee' : 'simulation-bubble-customer'}`;
+
+    const label = document.createElement('p');
+    label.className = 'simulation-bubble-label';
+    label.textContent = role === 'employee' ? 'Employee' : 'Customer';
+
+    const line = document.createElement('p');
+    line.className = 'text-base leading-7 text-[var(--text-strong)]';
+    line.textContent = text;
+
+    bubble.append(label, line);
+    return bubble;
+  };
+
+  document.querySelectorAll('[data-sim-root]').forEach((root) => {
+    const customerCard = root.querySelector('[data-sim-character-card="customer"]');
+    const employeeCard = root.querySelector('[data-sim-character-card="employee"]');
+    const customerMood = root.querySelector('[data-sim-customer-mood]');
+    const customerStatus = root.querySelector('[data-sim-customer-status]');
+    const customerLine = root.querySelector('[data-sim-customer-line]');
+    const employeeMood = root.querySelector('[data-sim-employee-mood]');
+    const employeeStatus = root.querySelector('[data-sim-employee-status]');
+    const stagePill = root.querySelector('[data-sim-stage-pill]');
+    const roundLabel = root.querySelector('[data-sim-round-label]');
+    const thread = root.querySelector('[data-sim-thread]');
+    const typing = root.querySelector('[data-sim-typing]');
+    const typingLabel = root.querySelector('[data-sim-typing-label]');
+    const choiceSection = root.querySelector('[data-sim-choice-section]');
+    const choiceList = root.querySelector('[data-sim-choice-list]');
+    const outcomePanel = root.querySelector('[data-sim-outcome]');
+    const outcomeLabel = root.querySelector('[data-sim-outcome-label]');
+    const outcomeTitle = root.querySelector('[data-sim-outcome-title]');
+    const outcomeBody = root.querySelector('[data-sim-outcome-body]');
+    const resetButton = root.querySelector('[data-sim-reset]');
+    const stepDots = Array.from(root.querySelectorAll('[data-sim-step]'));
+
+    let isBusy = false;
+
+    const scrollThread = () => {
+      if (!thread) return;
+      thread.scrollTo({
+        top: thread.scrollHeight,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+    };
+
+    const updateProgress = (round, isComplete = false) => {
+      stepDots.forEach((dot, index) => {
+        const step = index + 1;
+        dot.classList.remove('is-active', 'is-complete');
+
+        if (isComplete || step < round) {
+          dot.classList.add('is-complete');
+        } else if (step === round) {
+          dot.classList.add('is-active');
+        }
+      });
+    };
+
+    const updateCharacters = (state) => {
+      root.dataset.simTone = state.tone ?? 'neutral';
+
+      if (customerCard) customerCard.setAttribute('data-mood', state.customerMood);
+      if (employeeCard) employeeCard.setAttribute('data-mood', state.employeeMood);
+      if (customerMood) customerMood.textContent = state.customerMoodLabel;
+      if (customerStatus) customerStatus.textContent = state.customerStatus;
+      if (customerLine) customerLine.textContent = state.customerLine;
+      if (employeeMood) employeeMood.textContent = state.employeeMoodLabel;
+      if (employeeStatus) employeeStatus.textContent = state.employeeStatus;
+      if (stagePill) stagePill.textContent = state.stage;
+    };
+
+    const setTyping = (visible, label = 'Customer is responding') => {
+      if (!typing || !typingLabel) return;
+      typing.hidden = !visible;
+      typing.classList.toggle('is-visible', visible);
+      typingLabel.textContent = label;
+    };
+
+    const renderChoices = (choices = []) => {
+      if (!choiceList || !choiceSection) return;
+
+      choiceList.replaceChildren();
+
+      if (!choices.length) {
+        choiceSection.hidden = true;
+        return;
+      }
+
+      choiceSection.hidden = false;
+
+      choices.forEach((choice, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'simulation-choice-button theme-focusable';
+        button.setAttribute('data-sim-choice', choice.id);
+        button.setAttribute('data-next', choice.next);
+        button.setAttribute('data-spoken', choice.spoken);
+
+        const marker = document.createElement('span');
+        marker.className = 'simulation-choice-index';
+        marker.setAttribute('aria-hidden', 'true');
+        marker.textContent = `${index + 1}`;
+
+        const label = document.createElement('span');
+        label.className = 'min-w-0';
+        label.textContent = choice.label;
+
+        button.append(marker, label);
+        choiceList.append(button);
+      });
+    };
+
+    const showOutcome = (state) => {
+      if (!outcomePanel || !outcomeLabel || !outcomeTitle || !outcomeBody) return;
+
+      outcomeLabel.textContent = state.outcome.label;
+      outcomeTitle.textContent = state.outcome.title;
+      outcomeBody.textContent = state.outcome.body;
+      outcomePanel.hidden = false;
+      outcomePanel.classList.add('is-active');
+    };
+
+    const hideOutcome = () => {
+      if (!outcomePanel) return;
+      outcomePanel.hidden = true;
+      outcomePanel.classList.remove('is-active');
+    };
+
+    const resetSimulation = () => {
+      const start = simulationFlow.start;
+
+      isBusy = false;
+      updateCharacters(start);
+      updateProgress(1, false);
+      if (roundLabel) roundLabel.textContent = 'Round 1 choice';
+      if (thread) {
+        thread.replaceChildren(createBubble('customer', start.customerLine));
+      }
+      setTyping(false);
+      hideOutcome();
+      renderChoices(start.choices);
+      scrollThread();
+    };
+
+    const handleChoice = (button) => {
+      if (isBusy || !choiceList) return;
+
+      const nextKey = button.getAttribute('data-next');
+      const spoken = button.getAttribute('data-spoken');
+      const nextState = nextKey ? simulationFlow.nodes[nextKey] : null;
+
+      if (!nextState || !thread || !stagePill) return;
+
+      isBusy = true;
+      choiceSection.hidden = true;
+      thread.append(createBubble('employee', spoken || ''));
+      scrollThread();
+      setTyping(true);
+      updateProgress(nextState.round, false);
+      if (roundLabel) roundLabel.textContent = 'Customer is responding';
+
+      window.setTimeout(() => {
+        setTyping(false);
+        updateCharacters(nextState);
+        thread.append(createBubble('customer', nextState.customerLine));
+        scrollThread();
+
+        if (nextState.outcome) {
+          updateProgress(3, true);
+          if (roundLabel) roundLabel.textContent = 'Outcome';
+          showOutcome(nextState);
+        } else {
+          if (roundLabel) roundLabel.textContent = `Round ${nextState.round} choice`;
+          renderChoices(nextState.choices);
+        }
+
+        isBusy = false;
+      }, prefersReducedMotion ? 40 : 540);
+    };
+
+    choiceList?.addEventListener('click', (event) => {
+      const button = event.target instanceof Element ? event.target.closest('[data-sim-choice]') : null;
+      if (!(button instanceof HTMLButtonElement)) return;
+      handleChoice(button);
+    });
+
+    resetButton?.addEventListener('click', resetSimulation);
+    resetSimulation();
+  });
+</script>

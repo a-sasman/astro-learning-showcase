@@ -1,0 +1,253 @@
+---
+import PlaygroundInteractionPreview from '../interactions/PlaygroundInteractionPreview.astro';
+import { playgroundInteractions, previewContexts } from '../../data/playground';
+import ShowcaseEntry from './ShowcaseEntry.astro';
+import ShowcaseSectionHeader from './ShowcaseSectionHeader.astro';
+
+const getInteraction = (id: string) => playgroundInteractions.find((interaction) => interaction.id === id)!;
+---
+
+<section id="display-interactions" data-showcase-panel class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <ShowcaseSectionHeader
+    eyebrow="Display Interactions"
+    title="Live display interaction previews designed for easy browsing."
+    description="Each entry introduces one reusable display component with a short explanation and a working visual showcase underneath."
+  />
+
+  <div class="mt-10 space-y-10">
+    <ShowcaseEntry
+      title="Hotspot"
+      description="Reveal layered detail by letting the learner inspect a visual scene through focused clickable points."
+      whenToUse="Ideal for annotated environments, product discovery, workspace orientation, and guided image-based learning."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('hotspot-interaction')} contexts={previewContexts} />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Flip Cards"
+      description="Reveal layered information through interactive card flipping. Ideal for compare-and-contrast learning, product features, or process steps."
+      whenToUse="Use when you want the learner to test recall first and then reveal the answer, explanation, or supporting detail."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('flip-reveal-cards')} contexts={previewContexts} />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Accordion"
+      description="Organize denser learning content into progressive disclosure panels that stay readable and easy to scan."
+      whenToUse="Use for policies, FAQs, layered guidance, or process explanation where too much visible text would overwhelm the learner."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('accordion-learning-block')} contexts={previewContexts} />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Tabs Content"
+      description="Let learners switch between related views, perspectives, or information states while staying in the same visual context."
+      whenToUse="Use for role views, compare-and-contrast content, phased processes, or grouped reference material."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('tabs-content-block')} contexts={previewContexts} />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Timeline Carousel / Slider"
+      description="Guide the learner through steps, milestones, or phases in a more visual sequence with clear forward movement."
+      whenToUse="Use for onboarding journeys, process stories, implementation roadmaps, and staged learning sequences."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('timeline-interaction')} contexts={previewContexts} />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Click-to-Reveal"
+      description="Reveal short, layered pieces of content one step at a time so the learner can control how much detail appears."
+      whenToUse="Use for guided explanation, layered coaching, process detail, or short reveal sequences inside a lesson."
+    >
+      <article class="grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]" data-display-click>
+        <div class="grid gap-3">
+          <button type="button" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm font-medium text-[var(--text-strong)] transition hover:border-[color:color-mix(in_srgb,var(--accent)_18%,white)]" data-display-card-trigger="1">
+            Reveal the learner prompt
+          </button>
+          <button type="button" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm font-medium text-[var(--text-strong)] transition hover:border-[color:color-mix(in_srgb,var(--accent)_18%,white)]" data-display-card-trigger="2">
+            Reveal the supporting explanation
+          </button>
+          <button type="button" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm font-medium text-[var(--text-strong)] transition hover:border-[color:color-mix(in_srgb,var(--accent)_18%,white)]" data-display-card-trigger="3">
+            Reveal the practical takeaway
+          </button>
+        </div>
+        <div class="rounded-[2rem] bg-[linear-gradient(135deg,#20312b,#2d433c)] p-6 text-white">
+          <div data-display-card-panel="1" class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Reveal state 01</p>
+            <h4 class="text-3xl font-semibold tracking-[-0.04em]">Lead with one clear learning decision.</h4>
+            <p class="max-w-xl leading-8 text-white/74">Click-to-reveal works best when the learner discovers a layer that feels worth uncovering.</p>
+          </div>
+          <div data-display-card-panel="2" hidden class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Reveal state 02</p>
+            <h4 class="text-3xl font-semibold tracking-[-0.04em]">Support the moment with coaching, not clutter.</h4>
+            <p class="max-w-xl leading-8 text-white/74">The reveal can hold a rationale, example, or short cue that adds genuine learning value.</p>
+          </div>
+          <div data-display-card-panel="3" hidden class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Reveal state 03</p>
+            <h4 class="text-3xl font-semibold tracking-[-0.04em]">Close with a clear next step.</h4>
+            <p class="max-w-xl leading-8 text-white/74">A light prompt or transition makes the interaction feel embedded in a real course flow.</p>
+          </div>
+        </div>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Drag Interaction"
+      description="Move options into the right order, category, or target area for a more active and tactile learning experience."
+      whenToUse="Use for sequencing, classification, sorting, or any assessment that benefits from visible learner manipulation."
+    >
+      <article class="grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]" data-display-drag>
+        <div class="space-y-3">
+          <button type="button" data-display-drag-trigger="prompt" class="flex w-full items-center justify-between rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-left text-sm font-medium text-[var(--text-strong)]">
+            <span>Prompt card</span>
+            <span class="text-[var(--text-muted)]">01</span>
+          </button>
+          <button type="button" data-display-drag-trigger="match" class="flex w-full items-center justify-between rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-left text-sm font-medium text-[var(--text-strong)]">
+            <span>Target lane</span>
+            <span class="text-[var(--text-muted)]">02</span>
+          </button>
+          <button type="button" data-display-drag-trigger="confirm" class="flex w-full items-center justify-between rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-left text-sm font-medium text-[var(--text-strong)]">
+            <span>Feedback state</span>
+            <span class="text-[var(--text-muted)]">03</span>
+          </button>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-[0.92fr_1.08fr]">
+          <div class="rounded-[1.75rem] border border-dashed border-[var(--border-strong)] bg-white/72 p-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Draggable options</p>
+            <div class="mt-4 space-y-3">
+              <div class="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm font-medium text-[var(--text-strong)]">Clarify the task</div>
+              <div class="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm font-medium text-[var(--text-strong)]">Act on the decision</div>
+              <div class="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm font-medium text-[var(--text-strong)]">Review the result</div>
+            </div>
+          </div>
+          <div class="rounded-[1.75rem] bg-[linear-gradient(135deg,#f7f4ec,#ffffff)] p-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Preview notes</p>
+            <p class="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Generous drop zones keep the interaction readable.</p>
+            <p class="mt-3 leading-8 text-[var(--text-muted)]" data-display-drag-copy>
+              Drag interactions benefit from generous target areas, visible progression, and calm feedback states.
+            </p>
+          </div>
+        </div>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Cord Interaction"
+      description="Connect one idea to another visually so the learner can build relationships, consequences, or matched pairs."
+      whenToUse="Use for matching cause and effect, linking needs to actions, or connecting concepts to outcomes."
+    >
+      <article class="grid gap-6 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)]" data-display-cord>
+        <div class="grid gap-3">
+          <button type="button" data-display-cord-trigger="1" class="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-left text-sm font-medium text-[var(--text-strong)]">
+            Connect a concept to its consequence
+          </button>
+          <button type="button" data-display-cord-trigger="2" class="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-left text-sm font-medium text-[var(--text-strong)]">
+            Connect a need to the right support action
+          </button>
+          <button type="button" data-display-cord-trigger="3" class="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-left text-sm font-medium text-[var(--text-strong)]">
+            Connect a behavior to the coaching note
+          </button>
+        </div>
+        <div class="rounded-[2rem] border border-[var(--border)] bg-white/72 p-5">
+          <div class="grid gap-5 sm:grid-cols-2 sm:items-center">
+            <div class="space-y-3">
+              <div class="rounded-[1.25rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm font-medium text-[var(--text-strong)]">Observation cue</div>
+              <div class="rounded-[1.25rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm font-medium text-[var(--text-strong)]">Recommended response</div>
+              <div class="rounded-[1.25rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm font-medium text-[var(--text-strong)]">Outcome note</div>
+            </div>
+            <div class="relative min-h-[14rem] rounded-[1.5rem] bg-[linear-gradient(135deg,#e8efe9,#faf6ef)]">
+              <div class="absolute left-[18%] top-[18%] h-3 w-3 rounded-full bg-[var(--accent)]"></div>
+              <div class="absolute right-[18%] top-[28%] h-3 w-3 rounded-full bg-[var(--accent)]"></div>
+              <div class="absolute left-[18%] bottom-[22%] h-3 w-3 rounded-full bg-[var(--accent)]"></div>
+              <div class="absolute right-[20%] bottom-[18%] h-3 w-3 rounded-full bg-[var(--accent)]"></div>
+              <div class="absolute left-[20%] top-[20%] h-[1px] w-[56%] rotate-[14deg] bg-[var(--accent)]/50"></div>
+              <div class="absolute left-[20%] bottom-[24%] h-[1px] w-[52%] -rotate-[10deg] bg-[var(--accent)]/50"></div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm leading-7 text-[var(--text-muted)]" data-display-cord-copy>
+            Keep cord interactions simple enough that the visual linkage supports understanding instead of creating noise.
+          </p>
+        </div>
+      </article>
+    </ShowcaseEntry>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-display-click]').forEach((root) => {
+    const cardTriggers = Array.from(root.querySelectorAll('[data-display-card-trigger]'));
+    const cardPanels = Array.from(root.querySelectorAll('[data-display-card-panel]'));
+
+    const setRevealCard = (id) => {
+      cardPanels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-display-card-panel') !== id;
+      });
+
+      cardTriggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-display-card-trigger') === id;
+        trigger.classList.toggle('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', isActive);
+        trigger.classList.toggle('bg-[var(--accent-soft)]', isActive);
+      });
+    };
+
+    cardTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-display-card-trigger');
+        if (id) setRevealCard(id);
+      });
+    });
+
+    setRevealCard('1');
+  });
+
+  document.querySelectorAll('[data-display-drag]').forEach((root) => {
+    const dragTriggers = Array.from(root.querySelectorAll('[data-display-drag-trigger]'));
+    const dragCopy = root.querySelector('[data-display-drag-copy]');
+    const dragText = {
+      prompt: 'Prompt cards should establish the task clearly before the learner starts moving items.',
+      match: 'Target lanes should be generous, legible, and obvious enough to keep the interaction calm.',
+      confirm: 'Feedback states should confirm success or guide correction without overcomplicating the screen.'
+    };
+
+    dragTriggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => {
+        dragTriggers.forEach((button, buttonIndex) => {
+          const isActive = buttonIndex === index;
+          button.classList.toggle('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', isActive);
+          button.classList.toggle('bg-[var(--accent-soft)]', isActive);
+        });
+
+        const mode = trigger.getAttribute('data-display-drag-trigger');
+        if (mode && dragCopy) dragCopy.textContent = dragText[mode];
+      });
+    });
+
+    if (dragTriggers[0]) dragTriggers[0].click();
+  });
+
+  document.querySelectorAll('[data-display-cord]').forEach((root) => {
+    const cordTriggers = Array.from(root.querySelectorAll('[data-display-cord-trigger]'));
+    const cordCopy = root.querySelector('[data-display-cord-copy]');
+    const cordText = {
+      '1': 'Visual linking helps learners connect concepts to consequences in a more spatial, memorable way.',
+      '2': 'This version works well when learners need to pair a need or cue with the right next action.',
+      '3': 'This version is useful for coaching and reflection, where the linkage points toward a stronger behavior.'
+    };
+
+    cordTriggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => {
+        cordTriggers.forEach((button, buttonIndex) => {
+          const isActive = buttonIndex === index;
+          button.classList.toggle('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', isActive);
+          button.classList.toggle('bg-[var(--accent-soft)]', isActive);
+        });
+
+        const mode = trigger.getAttribute('data-display-cord-trigger');
+        if (mode && cordCopy) cordCopy.textContent = cordText[mode];
+      });
+    });
+
+    if (cordTriggers[0]) cordTriggers[0].click();
+  });
+</script>

@@ -1,0 +1,237 @@
+---
+import Badge from '../ui/Badge.astro';
+import Icon from '../ui/Icon.astro';
+import type { IconName } from '../../data/icons';
+
+type StoryStep = {
+  label: string;
+  title: string;
+  body: string;
+  icon: IconName;
+  tint: string;
+  offset: string;
+  drift: string;
+  preview: {
+    eyebrow: string;
+    chips: string[];
+    bars: number[];
+  };
+};
+
+const steps: StoryStep[] = [
+  {
+    label: 'Reveal',
+    title: 'Hotspot Reveal',
+    body: 'Guide attention across a visual learning space and surface layered detail only when the learner is ready for it.',
+    icon: 'mousePointerClick',
+    tint: 'var(--tone-sky)',
+    offset: '0rem',
+    drift: '11s',
+    preview: {
+      eyebrow: 'Layered discovery',
+      chips: ['Visual cue', 'Guided focus'],
+      bars: [48, 86, 62]
+    }
+  },
+  {
+    label: 'Choose',
+    title: 'Scenario Decision',
+    body: 'Let learners compare paths, inspect consequence, and practice judgment before the real-world moment arrives.',
+    icon: 'gitBranch',
+    tint: 'var(--tone-violet)',
+    offset: '2.4rem',
+    drift: '13s',
+    preview: {
+      eyebrow: 'Decision state',
+      chips: ['Path A', 'Best choice'],
+      bars: [74, 52, 88]
+    }
+  },
+  {
+    label: 'Test',
+    title: 'Knowledge Check',
+    body: 'Reinforce understanding with lightweight validation moments that feel built into the lesson rather than bolted on.',
+    icon: 'circleHelp',
+    tint: 'var(--tone-plum)',
+    offset: '0.8rem',
+    drift: '10.5s',
+    preview: {
+      eyebrow: 'Immediate feedback',
+      chips: ['Prompt', 'Retry'],
+      bars: [68, 92, 58]
+    }
+  },
+  {
+    label: 'Guide',
+    title: 'Timeline Journey',
+    body: 'Map the learning journey into clear milestones so sequence, flow, and progression are easy to follow at a glance.',
+    icon: 'timeline',
+    tint: 'var(--tone-cyan)',
+    offset: '3.2rem',
+    drift: '12.5s',
+    preview: {
+      eyebrow: 'Sequenced view',
+      chips: ['Phase 01', 'Checkpoint'],
+      bars: [42, 78, 94]
+    }
+  },
+  {
+    label: 'Reflect',
+    title: 'Reflection Prompt',
+    body: 'Create calmer pause points where learners synthesize, journal, or turn insight into a practical action plan.',
+    icon: 'notebookPen',
+    tint: 'var(--tone-teal)',
+    offset: '1.4rem',
+    drift: '14s',
+    preview: {
+      eyebrow: 'Deepen learning',
+      chips: ['Prompt', 'Response'],
+      bars: [55, 73, 65]
+    }
+  },
+  {
+    label: 'Complete',
+    title: 'Completion Badge',
+    body: 'Close the experience with visible progress and reward language that feels polished, motivating, and brand-safe.',
+    icon: 'badgeCheck',
+    tint: 'var(--tone-indigo)',
+    offset: '3.8rem',
+    drift: '11.8s',
+    preview: {
+      eyebrow: 'Finish state',
+      chips: ['Milestone', 'Unlocked'],
+      bars: [96, 80, 60]
+    }
+  }
+];
+---
+
+<section class="theme-section-tight mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8" data-story-section style="--story-progress: 0;">
+  <div class="story-lab-shell rounded-[calc(var(--radius-2xl)+0.35rem)] px-5 py-8 sm:px-6 xl:px-8">
+    <div class="story-lab-grid">
+      <div class="story-lab-intro space-y-5" data-reveal>
+        <Badge tone="accent">Scrollytelling Showcase</Badge>
+        <div class="space-y-4">
+          <h2 class="max-w-2xl text-4xl font-semibold tracking-[-0.04em] text-[var(--text-strong)] sm:text-5xl">
+            See interactions come alive.
+          </h2>
+          <p class="max-w-xl text-lg leading-8 text-[var(--text-muted)]">
+            Preview how digital learning components can guide, reveal, test, and reinforce knowledge through motion and interaction.
+          </p>
+        </div>
+
+        <div class="story-lab-meta">
+          <span class="story-lab-meta-pill">Motion-led previews</span>
+          <span class="story-lab-meta-pill">Reusable interaction system</span>
+          <span class="story-lab-meta-pill">Premium learning UX</span>
+        </div>
+      </div>
+
+      <div class="story-lab-rail">
+        <div class="story-progress-column" aria-hidden="true">
+          <span class="story-progress-track"></span>
+          <span class="story-progress-fill"></span>
+        </div>
+
+        <div class="story-cards">
+          {
+            steps.map((step, index) => (
+              <article
+                class="story-card theme-panel theme-overflow-safe"
+                data-story-card
+                style={`--story-tint:${step.tint}; --story-offset:${step.offset}; --story-delay:${index * 90}ms; --story-drift:${step.drift};`}
+              >
+                <div class="story-card-header">
+                  <div class="story-card-title-wrap">
+                    <span class="story-card-icon" aria-hidden="true">
+                      <Icon name={step.icon} size={18} />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="story-card-label">{step.label}</p>
+                      <h3 class="text-2xl font-semibold text-[var(--text-strong)]">{step.title}</h3>
+                    </div>
+                  </div>
+                  <span class="story-card-index">0{index + 1}</span>
+                </div>
+
+                <div class="story-card-body">
+                  <p class="max-w-xl leading-7 text-[var(--text-muted)]">{step.body}</p>
+
+                  <div class="story-mini-stage" aria-hidden="true">
+                    <p class="story-mini-eyebrow">{step.preview.eyebrow}</p>
+                    <div class="story-mini-chips">
+                      {step.preview.chips.map((chip) => <span class="story-mini-chip">{chip}</span>)}
+                    </div>
+                    <div class="story-mini-bars">
+                      {step.preview.bars.map((bar, barIndex) => <span class="story-mini-bar" style={`--bar-size:${bar}%; --bar-delay:${barIndex * 90}ms;`}></span>)}
+                    </div>
+                    <div class="story-mini-panels">
+                      <span class="story-mini-panel story-mini-panel-large"></span>
+                      <span class="story-mini-panel"></span>
+                      <span class="story-mini-panel"></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('[data-story-section]').forEach((section) => {
+    const cards = Array.from(section.querySelectorAll('[data-story-card]'));
+
+    const setProgress = () => {
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const start = viewportHeight * 0.78;
+      const end = Math.max(rect.height - viewportHeight * 0.28, 1);
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / end));
+      section.style.setProperty('--story-progress', progress.toString());
+    };
+
+    if (prefersReducedMotion) {
+      cards.forEach((card) => card.classList.add('is-visible'));
+      section.style.setProperty('--story-progress', '1');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      {
+        threshold: 0.24,
+        rootMargin: '0px 0px -10% 0px'
+      }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+
+    let ticking = false;
+
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setProgress();
+        ticking = false;
+      });
+    };
+
+    setProgress();
+
+    document.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+  });
+</script>

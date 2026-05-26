@@ -1,0 +1,48 @@
+---
+import { iconNodes, type IconName } from '../../data/icons';
+
+type Props = {
+  name: IconName;
+  size?: number;
+  title?: string;
+  class?: string;
+  strokeWidth?: number;
+};
+
+const {
+  name,
+  size = 20,
+  title,
+  class: className = '',
+  strokeWidth = 1.8
+} = Astro.props as Props;
+
+const icon = iconNodes[name];
+const nodes = icon.map(([tag, attrs]) => ({
+  tag,
+  attrs: Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'key'))
+}));
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={title ? undefined : 'true'}
+  role={title ? 'img' : 'presentation'}
+>
+  {title && <title>{title}</title>}
+  {
+    nodes.map(({ tag, attrs }) => {
+      const Element = tag as keyof astroHTML.JSX.IntrinsicElements;
+      return <Element {...attrs} />;
+    })
+  }
+</svg>

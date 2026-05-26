@@ -1,0 +1,56 @@
+---
+import BrandMark from '../ui/BrandMark.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Showroom' },
+  { href: '/playground', label: 'Playground' },
+  { href: '/simulation', label: 'Scenario Demo' },
+  { href: '/categories', label: 'Library' }
+];
+---
+
+<header class="theme-header sticky top-0 z-40">
+  <div class="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-4 py-4">
+      <a href="/" class="theme-focusable focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page-bg)]">
+        <BrandMark />
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-2 lg:flex">
+        {
+          links.map((link) => (
+            <a class:list={['theme-nav-link', pathname === link.href && 'is-active']} href={link.href}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden items-center gap-3 sm:flex">
+        <ButtonLink href="/playground" variant="secondary">Open Live Previews</ButtonLink>
+      </div>
+
+      <details class="group relative lg:hidden">
+        <summary class="theme-focusable flex cursor-pointer list-none items-center gap-2 rounded-full border border-[var(--border)] bg-white/80 px-4 py-2 text-sm font-semibold text-[var(--text-strong)] shadow-[var(--shadow-soft)] backdrop-blur">
+          Menu
+        </summary>
+        <div class="absolute right-0 top-[calc(100%+0.75rem)] w-[18rem] rounded-[1.75rem] border border-[var(--border)] bg-white/96 p-3 shadow-[0_28px_80px_rgba(23,33,29,0.12)] backdrop-blur">
+          <nav aria-label="Mobile primary" class="grid gap-2">
+            {
+              links.map((link) => (
+                <a class:list={['theme-nav-link block', pathname === link.href && 'is-active']} href={link.href}>
+                  {link.label}
+                </a>
+              ))
+            }
+            <ButtonLink href="/playground" variant="secondary" class="mt-2 justify-center">
+              Open Live Previews
+            </ButtonLink>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

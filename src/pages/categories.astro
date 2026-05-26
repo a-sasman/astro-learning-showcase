@@ -1,0 +1,12 @@
+---
+import InteractionLibraryExperience from '../components/library/InteractionLibraryExperience.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { interactionLibraryCategories } from '../data/interaction-library';
+---
+
+<BaseLayout
+  title="Interaction Library | Interactive Learning Experience Showcase"
+  description="Browse reusable digital learning interaction categories, patterns, and reference previews for instructional designers and developers."
+>
+  <InteractionLibraryExperience categories={interactionLibraryCategories} />
+</BaseLayout>

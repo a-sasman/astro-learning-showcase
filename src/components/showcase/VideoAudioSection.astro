@@ -1,0 +1,216 @@
+---
+import ShowcaseEntry from './ShowcaseEntry.astro';
+import ShowcaseImagePanel from './ShowcaseImagePanel.astro';
+import ShowcaseSectionHeader from './ShowcaseSectionHeader.astro';
+---
+
+<section id="video-audio" data-showcase-panel class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <ShowcaseSectionHeader
+    eyebrow="Video & Audio"
+    title="Media-based learning components with cleaner, more visual preview states."
+    description="These entries keep the focus on browsable media components instead of a large landing-page-style media hero."
+  />
+
+  <div class="mt-10 space-y-10">
+    <ShowcaseEntry
+      title="Video Hero Block"
+      description="A premium media opener with space for playback controls, support copy, and a high-value first visual."
+      whenToUse="Use for lesson intros, expert explainers, pre-brief videos, and visual story-led course openings."
+    >
+      <div class="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#1d2a26,#24352f)] p-5 text-white">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(244,232,213,0.14),transparent_24%),linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[length:auto,4.75rem_4.75rem,4.75rem_4.75rem]"></div>
+        <div class="relative rounded-[2rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04))] p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/58">Video hero block</p>
+              <h4 class="mt-2 text-2xl font-semibold">Premium media opener</h4>
+            </div>
+            <span class="rounded-full border border-white/12 bg-white/8 px-3 py-1 text-xs text-white/72">04:18</span>
+          </div>
+
+          <div class="mt-5 relative overflow-hidden rounded-[1.8rem] border border-white/12 bg-[linear-gradient(135deg,rgba(244,232,213,0.18),rgba(255,255,255,0.06))] p-6 sm:p-8">
+            <div class="relative grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(14rem,1.08fr)] lg:items-center">
+              <div class="space-y-3">
+                <span class="inline-flex rounded-full border border-white/16 bg-white/8 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/68">
+                  Replace with AI narrator or live-action still
+                </span>
+                <h4 class="text-3xl font-semibold tracking-[-0.04em]">Media-first lesson intro with transcript and prompts nearby.</h4>
+                <p class="max-w-md leading-8 text-white/74">
+                  Use this opening for expert explainers, scenario intros, leadership messages, or product walkthroughs.
+                </p>
+              </div>
+              <div class="rounded-[1.75rem] border border-white/12 bg-white/8 p-4">
+                <div class="h-60 rounded-[1.5rem] border border-dashed border-white/18 bg-[linear-gradient(135deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/14 bg-white/10 text-sm">Play</button>
+            <div class="h-2 flex-1 rounded-full bg-white/10">
+              <div class="h-full w-[42%] rounded-full bg-[#f4ead5]"></div>
+            </div>
+            <span class="text-sm text-white/68">00:58 / 04:18</span>
+          </div>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Avatar-Led Video Placeholder"
+      description="A presenter-style media layout that gives a host, expert, or avatar visual presence inside the lesson."
+      whenToUse="Use for onboarding welcomes, guided walkthroughs, coaching intros, or presenter-led learning."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(14rem,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <ShowcaseImagePanel
+          eyebrow="Avatar-led video placeholder"
+          title="Host-led lesson visual"
+          caption="Swap this with an avatar render, presenter still, or branded explainer scene."
+          minHeight="20rem"
+        />
+        <div class="space-y-4 px-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Narration support</p>
+          <h4 class="text-3xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Pair the face, voice, and teaching prompt.</h4>
+          <p class="leading-8 text-[var(--text-muted)]">
+            A human guide adds trust and structure, especially for onboarding, coaching, and message-led learning.
+          </p>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Audio Narration Card"
+      description="A clean audio-first lesson surface with calm controls and room for transcript or support copy."
+      whenToUse="Use for narration-led modules, podcast-style learning, mobile listening, and screen-light experiences."
+    >
+      <div class="rounded-[1.85rem] border border-[var(--border)] bg-[linear-gradient(135deg,#f7f4ec,#ffffff)] p-5">
+        <div class="flex items-center gap-4">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--border)] bg-white text-lg text-[var(--text-strong)]">Audio</div>
+          <div class="min-w-0">
+            <p class="truncate text-lg font-semibold text-[var(--text-strong)]">Lesson audio: Guided customer conversation</p>
+            <p class="text-sm text-[var(--text-muted)]">Narrated walkthrough with optional transcript</p>
+          </div>
+        </div>
+        <div class="mt-5 h-2 rounded-full bg-[var(--surface-muted)]">
+          <div class="h-full w-[58%] rounded-full bg-[var(--accent)]"></div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--text-muted)]">
+          <span>02:31</span>
+          <div class="flex items-center gap-3">
+            <button type="button" class="rounded-full border border-[var(--border)] px-3 py-1 text-[var(--text-strong)]">15s</button>
+            <button type="button" class="rounded-full border border-[var(--border)] px-3 py-1 text-[var(--text-strong)]">Pause</button>
+            <button type="button" class="rounded-full border border-[var(--border)] px-3 py-1 text-[var(--text-strong)]">1.0x</button>
+          </div>
+          <span>05:10</span>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Podcast-Style Lesson Block"
+      description="A quieter media treatment where the cover art, audio identity, and reflective tone matter more than on-screen video."
+      whenToUse="Use for thought leadership, reflective learning, story-led modules, and commute-friendly content."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <ShowcaseImagePanel
+          eyebrow="Podcast-style lesson block"
+          title="Waveform or cover art zone"
+          caption="Placeholder for branded lesson artwork"
+          tone="sand"
+          minHeight="16rem"
+        />
+        <div class="space-y-4 px-2">
+          <h4 class="text-3xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Quiet, screen-light, and reflective.</h4>
+          <p class="leading-8 text-[var(--text-muted)]">
+            This type of media block works best when the content is carried by voice and supported by minimal but elegant on-screen structure.
+          </p>
+        </div>
+      </div>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Interactive Video Concept"
+      description="A media layout that pauses at the right moment and adds prompts, branches, or decision overlays around the video."
+      whenToUse="Use for scenario videos, service moments, judgment checks, and coaching interruptions inside media."
+    >
+      <article class="space-y-5" data-media-tabs>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="rounded-full border border-[var(--border)] bg-white px-3 py-2 text-sm font-medium text-[var(--text-strong)]" data-media-tab-trigger="chapters">Interactive video concept</button>
+          <button type="button" class="rounded-full border border-[var(--border)] bg-white px-3 py-2 text-sm font-medium text-[var(--text-strong)]" data-media-tab-trigger="transcript">Transcript</button>
+          <button type="button" class="rounded-full border border-[var(--border)] bg-white px-3 py-2 text-sm font-medium text-[var(--text-strong)]" data-media-tab-trigger="prompts">Pause prompts</button>
+        </div>
+
+        <div class="rounded-[2rem] border border-[var(--border)] bg-white/82 p-5">
+          <div data-media-tab-panel="chapters" class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Interactive video concept</p>
+            <h4 class="text-3xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Pause the lesson at the exact decision point.</h4>
+            <p class="leading-8 text-[var(--text-muted)]">Branching prompts, overlays, and coaching checkpoints can sit naturally around the player without feeling bolted on.</p>
+          </div>
+          <div data-media-tab-panel="transcript" hidden class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Transcript panel</p>
+            <h4 class="text-3xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Keep accessibility and review close to the media.</h4>
+            <p class="leading-8 text-[var(--text-muted)]">Docked transcript views help learners scan, revisit a moment, and connect spoken content to the rest of the lesson flow.</p>
+          </div>
+          <div data-media-tab-panel="prompts" hidden class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Pause prompts</p>
+            <h4 class="text-3xl font-semibold tracking-[-0.04em] text-[var(--text-strong)]">Turn passive watching into guided response practice.</h4>
+            <p class="leading-8 text-[var(--text-muted)]">Timed questions and short reflection prompts help video lessons feel active, especially in scenario-based or coaching content.</p>
+          </div>
+        </div>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Media Lesson Layout"
+      description="A fuller lesson composition that pairs the main player with transcript, prompts, notes, and related next-step components."
+      whenToUse="Use for premium long-form lessons where media is central but support surfaces still need to feel integrated."
+    >
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface-muted)] p-4">
+          <p class="text-sm font-semibold text-[var(--text-strong)]">Suggested support components</p>
+          <ul class="mt-3 space-y-2 text-sm leading-7 text-[var(--text-muted)]">
+            <li>Chapter navigation</li>
+            <li>Downloadable transcript</li>
+            <li>Prompt note-taking area</li>
+            <li>Related activity or challenge CTA</li>
+          </ul>
+        </div>
+        <ShowcaseImagePanel
+          eyebrow="Media lesson layout"
+          title="Transcript, prompts, and references"
+          caption="Support surfaces can feel integrated rather than secondary."
+          tone="charcoal"
+          minHeight="15rem"
+        />
+      </div>
+    </ShowcaseEntry>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-media-tabs]').forEach((root) => {
+    const triggers = Array.from(root.querySelectorAll('[data-media-tab-trigger]'));
+    const panels = Array.from(root.querySelectorAll('[data-media-tab-panel]'));
+
+    const setActive = (id) => {
+      triggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-media-tab-trigger') === id;
+        trigger.classList.toggle('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', isActive);
+        trigger.classList.toggle('bg-[var(--accent-soft)]', isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-media-tab-panel') !== id;
+      });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-media-tab-trigger');
+        if (id) setActive(id);
+      });
+    });
+
+    setActive('chapters');
+  });
+</script>

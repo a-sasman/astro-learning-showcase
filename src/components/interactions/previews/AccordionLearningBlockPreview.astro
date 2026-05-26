@@ -1,0 +1,40 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../../data/playground';
+import PreviewShell from '../PreviewShell.astro';
+
+const { interaction, contexts } = Astro.props as {
+  interaction: LearningInteraction;
+  contexts: PreviewContext[];
+};
+
+const items = [
+  {
+    title: 'What the learner should notice first',
+    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque volutpat odio ac eros bibendum, vel posuere est iaculis.'
+  },
+  {
+    title: 'Why this matters in the moment',
+    body: 'Curabitur pharetra dolor a nibh volutpat, eu facilisis lectus venenatis. Vivamus malesuada nulla ac nisi finibus feugiat.'
+  },
+  {
+    title: 'How to turn insight into action',
+    body: 'Morbi sit amet dolor feugiat, laoreet erat non, mattis velit. Sed consequat ligula a orci luctus, sit amet feugiat magna suscipit.'
+  }
+];
+---
+
+<PreviewShell interaction={interaction} contexts={contexts} slotLabel="Accordion Learning Block">
+  <div class="space-y-3">
+    {
+      items.map((item, index) => (
+        <details class="theme-card theme-overflow-safe group rounded-[1.5rem] p-5" open={index === 0}>
+          <summary class="theme-readable flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-[var(--text-strong)] marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--playground-context)]">
+            <span>{item.title}</span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--playground-context)] transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-4 max-w-4xl leading-7 text-[var(--text-muted)]">{item.body}</p>
+        </details>
+      ))
+    }
+  </div>
+</PreviewShell>

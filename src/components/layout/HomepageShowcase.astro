@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import learnerJourneyImage from '../../assets/learner_journey_showcase.png';
+import Badge from '../ui/Badge.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <div class="homepage-showcase-shell theme-panel-strong rounded-[calc(var(--radius-2xl)+0.35rem)] p-5 sm:p-6 xl:p-8" data-reveal>
+    <div class="homepage-showcase-grid">
+      <div class="max-w-3xl space-y-4">
+        <Badge tone="accent">Interaction Showcase</Badge>
+        <div class="space-y-4">
+          <h2 class="text-4xl font-semibold tracking-[-0.04em] text-[var(--text-strong)] sm:text-5xl xl:text-6xl">
+            Build learning experiences learners remember.
+          </h2>
+          <p class="max-w-2xl text-lg leading-8 text-[var(--text-muted)]">
+            Browse interaction systems crafted for engagement, retention, and modern digital learning design.
+          </p>
+        </div>
+      </div>
+
+      <div class="homepage-showcase-stage" data-home-showcase-stage>
+        <div class="homepage-showcase-aura homepage-showcase-aura-primary" aria-hidden="true"></div>
+        <div class="homepage-showcase-aura homepage-showcase-aura-secondary" aria-hidden="true"></div>
+
+        <div class="homepage-showcase-card rounded-[calc(var(--radius-2xl)+0.35rem)] p-2 sm:p-3">
+          <div class="homepage-showcase-frame rounded-[calc(var(--radius-2xl)-0.15rem)]">
+            <div class="homepage-showcase-gridlines" aria-hidden="true"></div>
+            <div class="homepage-showcase-sheen" aria-hidden="true"></div>
+
+            <div class="homepage-showcase-badge homepage-showcase-badge-primary" aria-hidden="true">
+              <span class="homepage-showcase-badge-icon">
+                <Icon name="panelLeft" size={15} />
+              </span>
+              <span>Interaction library</span>
+            </div>
+
+            <div class="homepage-showcase-badge homepage-showcase-badge-secondary" aria-hidden="true">
+              <span class="homepage-showcase-badge-icon">
+                <Icon name="wandSparkles" size={15} />
+              </span>
+              <span>Experience systems</span>
+            </div>
+
+            <Image
+              src={learnerJourneyImage}
+              alt="Premium grid of digital learning interaction categories including knowledge checks, product discovery, navigation systems, branching scenarios, motion interactions, timelines, video and audio, gamification, and reflection activities."
+              class="homepage-showcase-image"
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 92vw, 80vw"
+              loading="lazy"
+              decoding="async"
+              quality={90}
+            />
+
+            <div class="homepage-showcase-tag-row" aria-hidden="true">
+              <span class="homepage-showcase-tag">Knowledge Checks</span>
+              <span class="homepage-showcase-tag">Branching</span>
+              <span class="homepage-showcase-tag">Motion</span>
+              <span class="homepage-showcase-tag">Reflection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsPointerParallax = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!prefersReducedMotion && supportsPointerParallax) {
+    document.querySelectorAll('[data-home-showcase-stage]').forEach((stage) => {
+      const reset = () => {
+        stage.style.setProperty('--home-showcase-rotate-x', '0deg');
+        stage.style.setProperty('--home-showcase-rotate-y', '0deg');
+        stage.style.setProperty('--home-showcase-shift-x', '0px');
+        stage.style.setProperty('--home-showcase-shift-y', '0px');
+      };
+
+      reset();
+
+      stage.addEventListener('pointermove', (event) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+        stage.style.setProperty('--home-showcase-rotate-x', `${y * -3.6}deg`);
+        stage.style.setProperty('--home-showcase-rotate-y', `${x * 4.2}deg`);
+        stage.style.setProperty('--home-showcase-shift-x', `${x * 12}px`);
+        stage.style.setProperty('--home-showcase-shift-y', `${y * 10}px`);
+      });
+
+      stage.addEventListener('pointerleave', reset);
+      stage.addEventListener('pointercancel', reset);
+    });
+  }
+</script>

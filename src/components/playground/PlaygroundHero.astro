@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import interactionLibraryImage from '../../assets/interaction_library_playground.png';
+import Badge from '../ui/Badge.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="playground-hero-shell theme-panel-strong rounded-[calc(var(--radius-2xl)+0.35rem)] p-5 sm:p-6 xl:p-8" data-reveal>
+  <div class="playground-hero-grid">
+    <div class="max-w-2xl space-y-6">
+      <div class="space-y-4">
+        <Badge tone="accent">Component Playground</Badge>
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">Interaction laboratory</p>
+          <h1 class="text-4xl font-semibold tracking-[-0.04em] text-[var(--text-strong)] sm:text-5xl xl:text-6xl">
+            Browse immersive learning interactions.
+          </h1>
+          <p class="max-w-2xl text-lg leading-8 text-[var(--text-muted)]">
+            Preview, test, and expand modern digital learning components in a futuristic interaction library built for instructional designers, developers, and learning innovation teams.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <ButtonLink href="#interaction-playground">Jump to Live Previews</ButtonLink>
+        <ButtonLink href="/" variant="secondary">Back to Overview</ButtonLink>
+      </div>
+    </div>
+
+    <div class="playground-lab-stage" data-playground-lab-stage>
+      <div class="playground-lab-aura playground-lab-aura-primary" aria-hidden="true"></div>
+      <div class="playground-lab-aura playground-lab-aura-secondary" aria-hidden="true"></div>
+
+      <div class="playground-lab-card rounded-[calc(var(--radius-2xl)+0.35rem)] p-2 sm:p-3">
+        <div class="playground-lab-frame rounded-[calc(var(--radius-2xl)-0.15rem)]">
+          <div class="playground-lab-grid" aria-hidden="true"></div>
+          <div class="playground-lab-sheen" aria-hidden="true"></div>
+
+          <div class="playground-lab-badge playground-lab-badge-primary" aria-hidden="true">
+            <span class="playground-lab-badge-icon">
+              <Icon name="panelLeft" size={15} />
+            </span>
+            <span>Interaction Library</span>
+          </div>
+
+          <div class="playground-lab-badge playground-lab-badge-secondary" aria-hidden="true">
+            <span class="playground-lab-badge-icon">
+              <Icon name="badgeCheck" size={15} />
+            </span>
+            <span>Live preview ready</span>
+          </div>
+
+          <div class="playground-lab-badge playground-lab-badge-tertiary" aria-hidden="true">
+            <span class="playground-lab-badge-icon">
+              <Icon name="brainCircuit" size={15} />
+            </span>
+            <span>Reusable system</span>
+          </div>
+
+          <Image
+            src={interactionLibraryImage}
+            alt="Futuristic neon interaction library interface with digital learning icons and glowing purple UI treatment."
+            class="playground-lab-image"
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 92vw, 48vw"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            quality={90}
+          />
+
+          <div class="playground-lab-tag-row" aria-hidden="true">
+            <span class="playground-lab-tag">Hotspots</span>
+            <span class="playground-lab-tag">Branching</span>
+            <span class="playground-lab-tag">Knowledge Checks</span>
+          </div>
+
+          <div class="playground-lab-particles" aria-hidden="true">
+            <span class="playground-lab-particle playground-lab-particle-one"></span>
+            <span class="playground-lab-particle playground-lab-particle-two"></span>
+            <span class="playground-lab-particle playground-lab-particle-three"></span>
+            <span class="playground-lab-particle playground-lab-particle-four"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsPointerParallax = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!prefersReducedMotion && supportsPointerParallax) {
+    document.querySelectorAll('[data-playground-lab-stage]').forEach((stage) => {
+      const reset = () => {
+        stage.style.setProperty('--playground-lab-rotate-x', '0deg');
+        stage.style.setProperty('--playground-lab-rotate-y', '0deg');
+        stage.style.setProperty('--playground-lab-shift-x', '0px');
+        stage.style.setProperty('--playground-lab-shift-y', '0px');
+      };
+
+      reset();
+
+      stage.addEventListener('pointermove', (event) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+        stage.style.setProperty('--playground-lab-rotate-x', `${y * -4.2}deg`);
+        stage.style.setProperty('--playground-lab-rotate-y', `${x * 5}deg`);
+        stage.style.setProperty('--playground-lab-shift-x', `${x * 14}px`);
+        stage.style.setProperty('--playground-lab-shift-y', `${y * 12}px`);
+      });
+
+      stage.addEventListener('pointerleave', reset);
+      stage.addEventListener('pointercancel', reset);
+    });
+  }
+</script>

@@ -1,0 +1,110 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../../data/playground';
+import PreviewShell from '../PreviewShell.astro';
+
+const { interaction, contexts } = Astro.props as {
+  interaction: LearningInteraction;
+  contexts: PreviewContext[];
+};
+
+const milestones = [
+  {
+    id: '1',
+    label: 'Discover',
+    title: 'Initial orientation',
+    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In non lorem feugiat, feugiat lacus a, scelerisque ex.'
+  },
+  {
+    id: '2',
+    label: 'Apply',
+    title: 'Guided application',
+    body: 'Praesent a turpis sed risus lacinia feugiat. Sed vitae tortor non neque aliquet pretium ut quis quam.'
+  },
+  {
+    id: '3',
+    label: 'Reinforce',
+    title: 'Confidence building',
+    body: 'Mauris gravida nisi eget sem convallis, in dapibus nunc tincidunt. Ut ultrices sem eget nunc vulputate varius.'
+  },
+  {
+    id: '4',
+    label: 'Transfer',
+    title: 'Real-world use',
+    body: 'Donec tincidunt risus sed purus posuere feugiat. Morbi sed nibh vel nisl tincidunt ultrices sed sit amet libero.'
+  }
+];
+---
+
+<div data-interaction-component="timeline-interaction">
+  <PreviewShell interaction={interaction} contexts={contexts} slotLabel="Timeline Interaction">
+    <div class="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_minmax(18rem,20rem)]">
+      <div class="theme-card theme-overflow-safe rounded-[1.75rem] p-5">
+        <ol class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+          {
+            milestones.map((milestone, index) => (
+              <li class="relative min-w-0">
+                <button
+                  type="button"
+                  data-timeline-trigger
+                  data-milestone-id={milestone.id}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'theme-readable min-w-0 w-full rounded-[1.5rem] border px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--playground-context)]',
+                    index === 0
+                      ? 'border-[var(--playground-context)] bg-[var(--playground-context-soft)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-muted)] hover:bg-[var(--surface-strong)]'
+                  ]}
+                >
+                  <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Step {milestone.id}</span>
+                  <span class="mt-3 block text-lg font-semibold text-[var(--text-strong)]">{milestone.label}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      {
+        milestones.map((milestone, index) => (
+          <aside data-timeline-panel data-milestone-id={milestone.id} hidden={index !== 0} class="theme-card theme-gradient-panel theme-overflow-safe theme-readable rounded-[1.75rem] p-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--playground-context)]">Milestone detail</p>
+            <h4 class="mt-3 text-2xl font-semibold text-[var(--text-strong)]">{milestone.title}</h4>
+            <p class="mt-4 leading-7 text-[var(--text-muted)]">{milestone.body}</p>
+            <div class="theme-card-muted theme-overflow-safe mt-5 rounded-2xl p-4">
+              <p class="text-sm font-semibold text-[var(--text-strong)]">Learner checkpoint</p>
+              <p class="mt-2 text-sm leading-6 text-[var(--text-muted)]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras feugiat augue vitae interdum feugiat.</p>
+            </div>
+          </aside>
+        ))
+      }
+    </div>
+  </PreviewShell>
+</div>
+
+<script>
+  document.querySelectorAll('[data-interaction-component="timeline-interaction"]').forEach((root) => {
+    const triggers = Array.from(root.querySelectorAll('[data-timeline-trigger]'));
+    const panels = Array.from(root.querySelectorAll('[data-timeline-panel]'));
+
+    const setActive = (id) => {
+      triggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-milestone-id') === id;
+        trigger.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        trigger.classList.toggle('border-[var(--playground-context)]', isActive);
+        trigger.classList.toggle('bg-[var(--playground-context-soft)]', isActive);
+        trigger.classList.toggle('border-[var(--border-subtle)]', !isActive);
+        trigger.classList.toggle('bg-[var(--surface-muted)]', !isActive);
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-milestone-id') !== id;
+      });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-milestone-id');
+        if (id) setActive(id);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+import type { LearningInteraction } from '../../data/playground';
+import Icon from '../ui/Icon.astro';
+
+const {
+  interactions,
+  activeId
+} = Astro.props as {
+  interactions: LearningInteraction[];
+  activeId: string;
+};
+---
+
+<aside class="theme-panel theme-content-safe rounded-[var(--radius-xl)] p-4">
+  <div class="mb-4 flex items-center justify-between gap-3">
+    <div class="space-y-1">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">Interaction library</p>
+      <h2 class="text-lg font-semibold text-[var(--text-strong)]">Quick navigation</h2>
+    </div>
+    <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-muted)]">
+      {interactions.length}
+    </span>
+  </div>
+  <div
+    role="tablist"
+    aria-label="Interaction components"
+    class="playground-nav-scroll space-y-2 overflow-y-auto overscroll-contain pr-1 xl:max-h-[calc(100vh-13rem)]"
+  >
+    {
+      interactions.map((interaction) => {
+        const isActive = interaction.id === activeId;
+
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${interaction.id}`}
+            aria-controls={`preview-${interaction.id}`}
+            aria-selected={isActive ? 'true' : 'false'}
+            tabindex={isActive ? '0' : '-1'}
+            data-interaction-trigger
+            data-interaction-target={interaction.id}
+            aria-pressed={isActive ? 'true' : 'false'}
+            class="playground-nav-item theme-focusable"
+          >
+            <span class="playground-nav-icon" aria-hidden="true">
+              <Icon name={interaction.icon} size={20} />
+            </span>
+            <span class="playground-nav-label" title={interaction.label}>
+              {interaction.label}
+            </span>
+          </button>
+        );
+      })
+    }
+  </div>
+</aside>

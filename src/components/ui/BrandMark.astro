@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import tfgLogo from '../../assets/logo-tfg.png';
+
+const { compact = false, inverse = false } = Astro.props as { compact?: boolean; inverse?: boolean };
+---
+
+<div class="flex items-center gap-3">
+  <span class="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-2xl border border-[rgba(167,139,250,0.18)] bg-[var(--surface-strong)] shadow-[var(--shadow-soft)]">
+    <Image
+      src={tfgLogo}
+      alt="TFG logo"
+      class="h-full w-full object-cover"
+      widths={[88]}
+      sizes="44px"
+      quality={90}
+      loading="eager"
+      decoding="async"
+    />
+  </span>
+  <div class={compact ? 'hidden sm:block' : ''}>
+    <p class:list={['theme-brand-caption text-sm font-semibold uppercase', inverse ? 'text-[rgba(248,250,252,0.64)]' : 'text-[var(--text-muted)]']}>TFG Learning</p>
+    <p class:list={['text-lg font-semibold', inverse ? 'text-[var(--text-inverse)]' : 'text-[var(--text-strong)]']}>Experience Showcase</p>
+  </div>
+</div>

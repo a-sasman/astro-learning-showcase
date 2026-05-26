@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/hero_image_digital_learning_lab.png';
+import playgroundImage from '../../assets/interaction_library_playground.png';
+import journeyImage from '../../assets/learner_journey_showcase.png';
+import { showcaseTabs } from '../../data/showcase-tabs';
+import Badge from '../ui/Badge.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="theme-section mx-auto max-w-[96rem] px-4 pb-8 sm:px-6 lg:px-8">
+  <div
+    class="relative overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(246,243,234,0.88))] px-5 py-6 shadow-[0_36px_120px_rgba(23,33,29,0.08)] sm:px-8 sm:py-8 xl:px-10 xl:py-10"
+    data-reveal
+  >
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(244,232,213,0.72),transparent_26%),radial-gradient(circle_at_90%_16%,rgba(52,87,77,0.12),transparent_20%),linear-gradient(rgba(23,33,29,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(23,33,29,0.04)_1px,transparent_1px)] bg-[length:auto,auto,5rem_5rem,5rem_5rem] opacity-80"></div>
+    <div class="relative grid gap-8 xl:grid-cols-[minmax(0,0.92fr)_minmax(28rem,1.08fr)] xl:items-center">
+      <div class="space-y-7">
+        <div class="space-y-4">
+          <Badge tone="accent">Digital Learning Experience Library</Badge>
+          <div class="max-w-4xl space-y-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">Premium showcase direction</p>
+            <h1 class="max-w-4xl text-4xl font-semibold tracking-[-0.05em] text-[var(--text-strong)] sm:text-5xl xl:text-[4.75rem] xl:leading-[0.94]">
+              Explore modern layouts and interaction systems designed for digital learning experiences.
+            </h1>
+            <p class="max-w-2xl text-lg leading-8 text-[var(--text-muted)]">
+              Built as a premium course showroom for instructional designers, learning teams, and stakeholders to browse layouts,
+              interactions, assessments, scenario flows, and media experiences in one calm editorial space.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <ButtonLink href="#layouts">Start With Layouts</ButtonLink>
+          <ButtonLink href="/playground" variant="secondary">Open Live Playground</ButtonLink>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <article class="rounded-[1.75rem] border border-[var(--border)] bg-white/72 p-4 backdrop-blur">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Showroom lens</p>
+            <p class="mt-3 text-base font-semibold text-[var(--text-strong)]">Website-style course inspiration</p>
+          </article>
+          <article class="rounded-[1.75rem] border border-[var(--border)] bg-white/72 p-4 backdrop-blur">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Design intent</p>
+            <p class="mt-3 text-base font-semibold text-[var(--text-strong)]">Premium, visual, calm, and leadership-ready</p>
+          </article>
+          <article class="rounded-[1.75rem] border border-[var(--border)] bg-white/72 p-4 backdrop-blur">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Built on</p>
+            <p class="mt-3 text-base font-semibold text-[var(--text-strong)]">Existing Astro components and working interaction logic</p>
+          </article>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {
+            showcaseTabs.map((tab) => (
+              <a
+                href={`#${tab.id}`}
+                class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/72 px-3 py-2 text-sm font-medium text-[var(--text-strong)] transition hover:-translate-y-0.5 hover:border-[color:color-mix(in_srgb,var(--accent)_18%,white)] hover:bg-white"
+              >
+                <Icon name={tab.icon} size={16} />
+                <span>{tab.label}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="relative min-w-0">
+        <div class="absolute -left-6 top-10 hidden h-40 w-40 rounded-full bg-[rgba(52,87,77,0.12)] blur-3xl lg:block"></div>
+        <div class="absolute -right-8 bottom-0 hidden h-48 w-48 rounded-full bg-[rgba(244,232,213,0.75)] blur-3xl lg:block"></div>
+
+        <div class="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(14rem,0.78fr)]">
+          <article class="relative overflow-hidden rounded-[2.25rem] border border-[var(--border)] bg-[#ebe8df] shadow-[0_28px_90px_rgba(23,33,29,0.12)]">
+            <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),transparent_38%)]"></div>
+            <Image
+              src={heroImage}
+              alt="Editorial digital learning hero concept displayed in a premium showcase frame."
+              class="h-full min-h-[22rem] w-full object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              loading="eager"
+              quality={92}
+            />
+            <div class="absolute left-4 top-4 rounded-full border border-white/60 bg-white/82 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] backdrop-blur">
+              Hero layout concept
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 max-w-md rounded-[1.75rem] border border-white/50 bg-white/84 p-4 shadow-[0_24px_80px_rgba(23,33,29,0.12)] backdrop-blur">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Learning studio direction</p>
+              <p class="mt-3 text-xl font-semibold text-[var(--text-strong)]">Image-led, editorial, and easy to imagine inside a real course.</p>
+            </div>
+          </article>
+
+          <div class="grid gap-4">
+            <article class="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[linear-gradient(135deg,#21322c,#2e473f)] text-white shadow-[0_24px_80px_rgba(23,33,29,0.16)]">
+              <Image
+                src={playgroundImage}
+                alt="Close view of a digital learning interaction playground."
+                class="h-full min-h-[13rem] w-full object-cover opacity-70 mix-blend-screen"
+                sizes="(max-width: 1024px) 100vw, 24vw"
+                loading="lazy"
+                quality={88}
+              />
+              <div class="absolute inset-x-4 bottom-4 rounded-[1.5rem] border border-white/20 bg-white/10 p-4 backdrop-blur">
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Interaction staging</p>
+                <p class="mt-2 text-lg font-semibold">Reusable patterns, refined for showcase browsing.</p>
+              </div>
+            </article>
+
+            <article class="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[linear-gradient(135deg,#f4ead5,#faf6ef)] p-4 shadow-[0_22px_70px_rgba(23,33,29,0.08)]">
+              <Image
+                src={journeyImage}
+                alt="Moodboard of digital learning categories and journey ideas."
+                class="h-44 w-full rounded-[1.5rem] object-cover"
+                sizes="(max-width: 1024px) 100vw, 24vw"
+                loading="lazy"
+                quality={88}
+              />
+              <div class="mt-4 space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Course vision board</p>
+                <p class="text-lg font-semibold text-[var(--text-strong)]">A learning library that feels more like a design studio than a component grid.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

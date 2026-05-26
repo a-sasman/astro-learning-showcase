@@ -1,0 +1,20 @@
+---
+const items = [
+  { href: '#featured', label: 'Featured' },
+  { href: '#categories', label: 'Categories' },
+  { href: '#system', label: 'System' }
+];
+---
+
+<nav aria-label="Section navigation" class="flex flex-wrap gap-3">
+  {
+    items.map((item) => (
+      <a
+        href={item.href}
+        class="theme-pill rounded-full px-4 py-2 text-sm font-medium transition hover:border-[var(--border)] hover:bg-[var(--surface-strong)] hover:text-[var(--text-strong)]"
+      >
+        {item.label}
+      </a>
+    ))
+  }
+</nav>

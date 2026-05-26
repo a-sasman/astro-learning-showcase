@@ -1,0 +1,307 @@
+---
+import type { InteractionLibraryCategory } from '../../data/interaction-library';
+import Icon from '../ui/Icon.astro';
+import Badge from '../ui/Badge.astro';
+
+const { categories } = Astro.props as { categories: InteractionLibraryCategory[] };
+const initialCategory = categories[0];
+const initialItem = initialCategory.items[0];
+const previewItems = Object.fromEntries(
+  categories.flatMap((category) =>
+    category.items.map((item) => [
+      item.id,
+      {
+        ...item,
+        categoryId: category.id,
+        categoryLabel: category.label,
+        categoryTint: category.tint
+      }
+    ])
+  )
+);
+---
+
+<section class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <div class="space-y-6" data-reveal>
+    <Badge tone="accent">Interaction Library</Badge>
+    <div class="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-4xl font-semibold tracking-[-0.04em] text-[var(--text-strong)] sm:text-5xl lg:text-6xl">
+          Browse reusable learning interaction patterns.
+        </h1>
+        <p class="max-w-3xl text-lg leading-8 text-[var(--text-muted)]">
+          A structured reference hub for instructional designers and developers to scan categories, review reusable interaction patterns, and open the strongest live demos.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/playground" class="theme-button theme-button-secondary theme-focusable">Open Playground</a>
+        <a href="/simulation" class="theme-button theme-button-secondary theme-focusable">Open Simulation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="library-shell mt-10 grid gap-6 xl:grid-cols-[15rem_minmax(0,1fr)_22rem]">
+    <aside class="library-sidebar theme-panel rounded-[var(--radius-2xl)] p-4 xl:sticky xl:top-28 xl:h-fit">
+      <div class="space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Categories</p>
+        <nav aria-label="Interaction library categories" class="library-nav">
+          {
+            categories.map((category, index) => (
+              <a
+                href={`#${category.id}`}
+                class:list={['library-nav-link theme-focusable', index === 0 && 'is-active']}
+                data-library-nav={category.id}
+              >
+                <span
+                  class="library-nav-icon"
+                  style={`--library-tint:${category.tint};`}
+                  aria-hidden="true"
+                >
+                  <Icon name={category.icon} size={16} />
+                </span>
+                <span class="min-w-0 truncate">{category.label}</span>
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </aside>
+
+    <div class="space-y-6">
+      {
+        categories.map((category) => (
+          <section id={category.id} class="library-category theme-panel rounded-[var(--radius-2xl)] p-5 sm:p-6" data-library-section={category.id}>
+            <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div class="max-w-3xl space-y-3">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[color:color-mix(in_srgb,var(--category-tint)_18%,white)] bg-[color:color-mix(in_srgb,var(--category-tint)_12%,white)] text-[var(--text-strong)]"
+                    style={`--category-tint:${category.tint};`}
+                  >
+                    <Icon name={category.icon} size={20} />
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Interaction category</p>
+                    <h2 class="text-2xl font-semibold text-[var(--text-strong)] sm:text-3xl">{category.label}</h2>
+                  </div>
+                </div>
+                <p class="max-w-2xl leading-7 text-[var(--text-muted)]">{category.description}</p>
+              </div>
+              <span class="text-sm font-medium text-[var(--text-muted)]">{category.items.length} patterns</span>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+              {
+                category.items.map((item) => (
+                  <article
+                    class="library-card theme-card rounded-[1.6rem] p-4"
+                    data-library-card={item.id}
+                    style={`--library-tint:${category.tint};`}
+                  >
+                    <div class="flex items-start gap-3">
+                      <span class="library-card-icon" aria-hidden="true">
+                        <Icon name={item.icon} size={18} />
+                      </span>
+                      <div class="min-w-0 flex-1 space-y-3">
+                        <div class="space-y-2">
+                          <h3 class="text-lg font-semibold leading-6 text-[var(--text-strong)]">{item.name}</h3>
+                          <p class="text-sm leading-6 text-[var(--text-muted)]">{item.purpose}</p>
+                        </div>
+
+                        <div class="space-y-1">
+                          <p class="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Best used for</p>
+                          <p class="text-sm leading-6 text-[var(--text-strong)]">{item.bestUsedFor}</p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          <button
+                            type="button"
+                            class="library-card-button theme-focusable"
+                            data-library-preview-trigger={item.id}
+                          >
+                            Preview
+                          </button>
+                          {
+                            item.demoHref && (
+                              <a href={item.demoHref} class="library-card-link theme-focusable">
+                                {item.demoLabel ?? 'Open demo'}
+                              </a>
+                            )
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <aside class="library-preview theme-panel rounded-[var(--radius-2xl)] p-5 sm:p-6 xl:sticky xl:top-28 xl:h-fit" data-library-preview style={`--library-preview-tint:${initialCategory.tint};`}>
+      <div class="space-y-5">
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Preview panel</p>
+          <div class="flex items-start gap-3">
+            <span class="library-preview-icon" aria-hidden="true"></span>
+            <div class="min-w-0 space-y-2">
+              <p class="text-sm font-medium text-[var(--text-muted)]" data-library-preview-category>{initialCategory.label}</p>
+              <h2 class="text-2xl font-semibold text-[var(--text-strong)]" data-library-preview-name>{initialItem.name}</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="library-preview-stage">
+          <div class="library-preview-stage-bar"></div>
+          <div class="library-preview-stage-panel">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]" data-library-preview-title>
+              {initialItem.previewTitle}
+            </p>
+            <p class="mt-3 text-sm leading-7 text-[var(--text-strong)]" data-library-preview-body>
+              {initialItem.previewBody}
+            </p>
+          </div>
+          <div class="library-preview-stage-cards">
+            <span class="library-preview-stage-card library-preview-stage-card-primary"></span>
+            <span class="library-preview-stage-card"></span>
+            <span class="library-preview-stage-card library-preview-stage-card-wide"></span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Best used for</p>
+          <p class="text-sm leading-7 text-[var(--text-strong)]" data-library-preview-best>{initialItem.bestUsedFor}</p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Preview highlights</p>
+          <div class="library-preview-highlights" data-library-preview-highlights>
+            {
+              initialItem.previewHighlights.map((highlight) => (
+                <span class="library-preview-highlight">{highlight}</span>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" data-library-preview-actions>
+          {
+            initialItem.demoHref ? (
+              <a href={initialItem.demoHref} class="theme-button theme-button-secondary theme-focusable text-sm">
+                {initialItem.demoLabel ?? 'Open demo'}
+              </a>
+            ) : (
+              <span class="library-preview-note">Select patterns to inspect the reference view.</span>
+            )
+          }
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script define:vars={{ previewItems }}>
+  const previewMap = previewItems;
+
+  const previewRoot = document.querySelector('[data-library-preview]');
+  const previewName = previewRoot?.querySelector('[data-library-preview-name]');
+  const previewCategory = previewRoot?.querySelector('[data-library-preview-category]');
+  const previewTitle = previewRoot?.querySelector('[data-library-preview-title]');
+  const previewBody = previewRoot?.querySelector('[data-library-preview-body]');
+  const previewBest = previewRoot?.querySelector('[data-library-preview-best]');
+  const previewHighlights = previewRoot?.querySelector('[data-library-preview-highlights]');
+  const previewActions = previewRoot?.querySelector('[data-library-preview-actions]');
+  const navLinks = Array.from(document.querySelectorAll('[data-library-nav]'));
+  const cards = Array.from(document.querySelectorAll('[data-library-card]'));
+  const triggers = Array.from(document.querySelectorAll('[data-library-preview-trigger]'));
+  const sections = Array.from(document.querySelectorAll('[data-library-section]'));
+
+  const renderPreviewActions = (item) => {
+    if (!previewActions) return;
+    previewActions.replaceChildren();
+
+    if (item.demoHref) {
+      const link = document.createElement('a');
+      link.href = item.demoHref;
+      link.className = 'theme-button theme-button-secondary theme-focusable text-sm';
+      link.textContent = item.demoLabel || 'Open demo';
+      previewActions.append(link);
+      return;
+    }
+
+    const note = document.createElement('span');
+    note.className = 'library-preview-note';
+    note.textContent = 'Reference pattern only. Add a live demo later if needed.';
+    previewActions.append(note);
+  };
+
+  const updateActiveCard = (itemId) => {
+    cards.forEach((card) => {
+      card.classList.toggle('is-active', card.getAttribute('data-library-card') === itemId);
+    });
+  };
+
+  const updatePreview = (itemId, scrollPreview = false) => {
+    const item = previewMap[itemId];
+    if (!item || !previewRoot) return;
+
+    previewRoot.style.setProperty('--library-preview-tint', item.categoryTint);
+    if (previewName) previewName.textContent = item.name;
+    if (previewCategory) previewCategory.textContent = item.categoryLabel;
+    if (previewTitle) previewTitle.textContent = item.previewTitle;
+    if (previewBody) previewBody.textContent = item.previewBody;
+    if (previewBest) previewBest.textContent = item.bestUsedFor;
+
+    if (previewHighlights) {
+      previewHighlights.replaceChildren();
+      item.previewHighlights.forEach((highlight) => {
+        const chip = document.createElement('span');
+        chip.className = 'library-preview-highlight';
+        chip.textContent = highlight;
+        previewHighlights.append(chip);
+      });
+    }
+
+    renderPreviewActions(item);
+    updateActiveCard(itemId);
+
+    if (scrollPreview && window.innerWidth < 1280) {
+      previewRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const itemId = trigger.getAttribute('data-library-preview-trigger');
+      if (itemId) updatePreview(itemId, true);
+    });
+  });
+
+  const setActiveNav = (sectionId) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('data-library-nav') === sectionId);
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (visible) {
+        const sectionId = visible.target.getAttribute('data-library-section');
+        if (sectionId) setActiveNav(sectionId);
+      }
+    },
+    {
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: [0.15, 0.3, 0.5]
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+  updateActiveCard(Object.keys(previewMap)[0]);
+</script>

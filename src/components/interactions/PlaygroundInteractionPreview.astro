@@ -1,0 +1,25 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../data/playground';
+import AccordionLearningBlockPreview from './previews/AccordionLearningBlockPreview.astro';
+import FlipRevealCardsPreview from './previews/FlipRevealCardsPreview.astro';
+import HotspotInteractionPreview from './previews/HotspotInteractionPreview.astro';
+import KnowledgeCheckPreview from './previews/KnowledgeCheckPreview.astro';
+import MatchingActivityPreview from './previews/MatchingActivityPreview.astro';
+import ScenarioDecisionCardPreview from './previews/ScenarioDecisionCardPreview.astro';
+import TabsContentBlockPreview from './previews/TabsContentBlockPreview.astro';
+import TimelineInteractionPreview from './previews/TimelineInteractionPreview.astro';
+
+const { interaction, contexts } = Astro.props as {
+  interaction: LearningInteraction;
+  contexts: PreviewContext[];
+};
+---
+
+{interaction.id === 'hotspot-interaction' && <HotspotInteractionPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'flip-reveal-cards' && <FlipRevealCardsPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'accordion-learning-block' && <AccordionLearningBlockPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'tabs-content-block' && <TabsContentBlockPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'scenario-decision-card' && <ScenarioDecisionCardPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'timeline-interaction' && <TimelineInteractionPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'knowledge-check' && <KnowledgeCheckPreview interaction={interaction} contexts={contexts} />}
+{interaction.id === 'matching-activity' && <MatchingActivityPreview interaction={interaction} contexts={contexts} />}

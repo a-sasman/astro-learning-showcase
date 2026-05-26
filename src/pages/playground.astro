@@ -1,0 +1,19 @@
+---
+import PlaygroundExperience from '../components/playground/PlaygroundExperience.astro';
+import PlaygroundHero from '../components/playground/PlaygroundHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { playgroundInteractions, previewContexts } from '../data/playground';
+---
+
+<BaseLayout
+  title="Component Playground | Interactive Learning Experience Showcase"
+  description="Explore reusable digital learning interactions with live preview states and implementation notes."
+>
+  <section class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+    <PlaygroundHero interactions={playgroundInteractions} />
+
+    <div id="interaction-playground" class="mt-10">
+      <PlaygroundExperience interactions={playgroundInteractions} contexts={previewContexts} />
+    </div>
+  </section>
+</BaseLayout>

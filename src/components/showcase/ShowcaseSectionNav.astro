@@ -1,0 +1,84 @@
+---
+import type { ShowcaseTab } from '../../data/showcase-tabs';
+import Icon from '../ui/Icon.astro';
+
+const { tabs } = Astro.props as { tabs: ShowcaseTab[] };
+---
+
+<section class="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <div class="showcase-nav-shell theme-panel-strong sticky top-24 z-30 rounded-[2rem] p-3 sm:p-4" data-showcase-nav>
+    <div class="overflow-x-auto pb-1 [scrollbar-width:none]">
+      <nav aria-label="Showcase sections" class="grid min-w-max gap-3 lg:min-w-0 lg:grid-cols-5">
+        {
+          tabs.map((tab, index) => (
+            <a
+              href={`#${tab.id}`}
+              class:list={['showcase-tab-link theme-focusable', index === 0 && 'is-active']}
+              data-showcase-link={tab.id}
+            >
+              <span class="showcase-tab-icon" aria-hidden="true">
+                <Icon name={tab.icon} size={18} />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold text-[var(--text-strong)]">{tab.label}</span>
+                <span class="mt-1 block text-sm leading-6 text-[var(--text-muted)]">{tab.description}</span>
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</section>
+
+<script>
+  const navRoots = document.querySelectorAll('[data-showcase-nav]');
+
+  navRoots.forEach((navRoot) => {
+    const links = Array.from(navRoot.querySelectorAll('[data-showcase-link]'));
+    const panels = Array.from(document.querySelectorAll('[data-showcase-panel]'));
+
+    const setActive = (id) => {
+      links.forEach((link) => {
+        const isActive = link.getAttribute('data-showcase-link') === id;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    if (!links.length || !panels.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!visible) return;
+
+        const id = visible.target.getAttribute('id');
+        if (id) setActive(id);
+      },
+      {
+        rootMargin: '-16% 0px -62% 0px',
+        threshold: [0.2, 0.4, 0.6]
+      }
+    );
+
+    panels.forEach((panel) => observer.observe(panel));
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('data-showcase-link');
+        if (id) setActive(id);
+      });
+    });
+
+    const activeHash = window.location.hash.replace('#', '');
+    setActive(activeHash || panels[0].id);
+  });
+</script>

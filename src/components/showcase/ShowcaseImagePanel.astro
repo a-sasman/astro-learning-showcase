@@ -1,0 +1,53 @@
+---
+type Props = {
+  eyebrow: string;
+  title: string;
+  caption?: string;
+  class?: string;
+  tone?: 'sage' | 'sand' | 'charcoal';
+  minHeight?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  caption,
+  class: className = '',
+  tone = 'sage',
+  minHeight = '20rem'
+} = Astro.props as Props;
+
+const tones = {
+  sage: 'from-[#e8efe9] via-[#f6f3ea] to-white',
+  sand: 'from-[#f2e6d7] via-[#faf6ef] to-white',
+  charcoal: 'from-[#2f3f39] via-[#22312c] to-[#18211e] text-white'
+};
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden rounded-[2.25rem] border border-[var(--border)] shadow-[0_28px_80px_rgba(23,33,29,0.08)]',
+    `bg-gradient-to-br ${tones[tone]}`,
+    className
+  ]}
+  style={`min-height:${minHeight};`}
+>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.72),transparent_34%),linear-gradient(rgba(23,33,29,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(23,33,29,0.05)_1px,transparent_1px)] bg-[length:auto,4.75rem_4.75rem,4.75rem_4.75rem] opacity-80"></div>
+  <div class="absolute -left-10 top-8 h-28 w-28 rounded-full bg-white/60 blur-3xl"></div>
+  <div class="absolute -right-12 bottom-6 h-36 w-36 rounded-full bg-[rgba(52,87,77,0.16)] blur-3xl"></div>
+  <div class="relative flex h-full flex-col justify-between p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <span class="inline-flex rounded-full border border-white/60 bg-white/70 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+        {eyebrow}
+      </span>
+      <span class="rounded-full border border-white/50 bg-white/60 px-3 py-1 text-xs text-[var(--text-muted)]">
+        Replace with AI visual
+      </span>
+    </div>
+
+    <div class="max-w-sm space-y-3">
+      <h3 class="text-2xl font-semibold tracking-[-0.03em] text-current sm:text-3xl">{title}</h3>
+      {caption && <p class="text-sm leading-7 text-current/75">{caption}</p>}
+    </div>
+  </div>
+</div>

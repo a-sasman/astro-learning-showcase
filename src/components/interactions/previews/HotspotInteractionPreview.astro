@@ -1,0 +1,107 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../../data/playground';
+import PreviewShell from '../PreviewShell.astro';
+
+const { interaction, contexts } = Astro.props as {
+  interaction: LearningInteraction;
+  contexts: PreviewContext[];
+};
+---
+
+<div data-interaction-component="hotspot-interaction">
+  <PreviewShell interaction={interaction} contexts={contexts} slotLabel="Hotspot Interaction">
+    <div class="grid gap-5 2xl:grid-cols-[minmax(0,1.18fr)_minmax(18rem,20rem)]">
+      <div class="theme-stage-surface relative min-h-[420px] overflow-hidden rounded-[1.75rem] border border-[color:color-mix(in_srgb,var(--brand-secondary)_16%,white)] p-5 shadow-[var(--shadow-strong)]">
+        <div class="absolute -right-20 top-0 h-56 w-56 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 h-48 w-48 rounded-full bg-[var(--playground-context-soft)] blur-3xl"></div>
+        <div class="relative z-10 flex h-full min-w-0 flex-col justify-between">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Visual learning stage</p>
+              <h4 class="mt-3 text-2xl font-semibold">Interactive environment mockup</h4>
+            </div>
+            <div class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/75">
+              <span data-current-context-label>{contexts[0]?.label}</span>
+            </div>
+          </div>
+
+          <div class="relative mx-auto mt-10 w-full max-w-[620px] rounded-[1.75rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))] px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+            <div class="grid gap-3 lg:grid-cols-[1.2fr_0.9fr]">
+              <div class="space-y-3">
+                <div class="rounded-3xl bg-white/10 p-4">
+                  <p class="text-sm text-white/70">Hero bay</p>
+                  <div class="mt-3 h-28 rounded-[1.5rem] bg-[linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.04))]"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-3xl bg-white/10 p-4">
+                    <p class="text-sm text-white/70">Support fixture</p>
+                    <div class="mt-3 h-20 rounded-[1.25rem] bg-white/8"></div>
+                  </div>
+                  <div class="rounded-3xl bg-white/10 p-4">
+                    <p class="text-sm text-white/70">Signage zone</p>
+                    <div class="mt-3 h-20 rounded-[1.25rem] bg-white/8"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-white/10 p-4">
+                <p class="text-sm text-white/70">Associate path</p>
+                <div class="mt-3 h-full min-h-[220px] rounded-[1.5rem] border border-white/8 bg-white/6"></div>
+              </div>
+            </div>
+
+            <button type="button" data-hotspot-trigger data-hotspot-id="1" aria-pressed="true" class="absolute left-[14%] top-[28%] flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-[var(--playground-context)] text-sm font-semibold text-white shadow-[0_0_0_8px_rgba(255,255,255,0.06)] transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">01</button>
+            <button type="button" data-hotspot-trigger data-hotspot-id="2" aria-pressed="false" class="absolute right-[18%] top-[18%] flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/12 text-sm font-semibold text-white shadow-[0_0_0_8px_rgba(255,255,255,0.06)] transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">02</button>
+            <button type="button" data-hotspot-trigger data-hotspot-id="3" aria-pressed="false" class="absolute bottom-[16%] right-[24%] flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/12 text-sm font-semibold text-white shadow-[0_0_0_8px_rgba(255,255,255,0.06)] transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">03</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="min-w-0 space-y-3">
+        <article data-hotspot-panel data-hotspot-id="1" class="theme-card theme-overflow-safe theme-readable rounded-3xl p-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Hotspot 01</p>
+          <h4 class="mt-3 text-lg font-semibold text-[var(--text-strong)]">Primary focal point</h4>
+          <p class="mt-3 leading-7 text-[var(--text-muted)]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse vitae sapien sed leo posuere feugiat at et lorem.</p>
+        </article>
+        <article data-hotspot-panel data-hotspot-id="2" hidden class="theme-card theme-overflow-safe theme-readable rounded-3xl p-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Hotspot 02</p>
+          <h4 class="mt-3 text-lg font-semibold text-[var(--text-strong)]">Support cue zone</h4>
+          <p class="mt-3 leading-7 text-[var(--text-muted)]">Praesent sit amet mauris nec ipsum luctus aliquet. Vivamus ullamcorper lacus eget lectus efficitur, et feugiat felis volutpat.</p>
+        </article>
+        <article data-hotspot-panel data-hotspot-id="3" hidden class="theme-card theme-overflow-safe theme-readable rounded-3xl p-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Hotspot 03</p>
+          <h4 class="mt-3 text-lg font-semibold text-[var(--text-strong)]">Action pathway</h4>
+          <p class="mt-3 leading-7 text-[var(--text-muted)]">Sed eu tortor vitae mauris tristique cursus. Curabitur maximus massa non erat malesuada, at dapibus nibh viverra.</p>
+        </article>
+      </div>
+    </div>
+  </PreviewShell>
+</div>
+
+<script>
+  document.querySelectorAll('[data-interaction-component="hotspot-interaction"]').forEach((root) => {
+    const triggers = Array.from(root.querySelectorAll('[data-hotspot-trigger]'));
+    const panels = Array.from(root.querySelectorAll('[data-hotspot-panel]'));
+
+    const setActive = (id) => {
+      triggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-hotspot-id') === id;
+        trigger.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        trigger.classList.toggle('bg-[var(--playground-context)]', isActive);
+        trigger.classList.toggle('border-white/40', isActive);
+        trigger.classList.toggle('bg-white/12', !isActive);
+        trigger.classList.toggle('border-white/25', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-hotspot-id') !== id;
+      });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-hotspot-id');
+        if (id) setActive(id);
+      });
+    });
+  });
+</script>

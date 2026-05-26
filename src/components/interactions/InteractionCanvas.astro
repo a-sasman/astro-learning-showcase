@@ -1,0 +1,64 @@
+---
+import type { InteractionCategory } from '../../data/categories';
+import Badge from '../ui/Badge.astro';
+
+const { category } = Astro.props as { category: InteractionCategory };
+---
+
+<section class="space-y-6" style={`--canvas-tint: ${category.tint};`}>
+  <div class="flex flex-wrap items-center gap-3">
+    <Badge tone="accent">{category.preview.stageLabel}</Badge>
+    <Badge tone="muted">Live placeholder</Badge>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="text-2xl font-semibold tracking-tight text-[var(--text-strong)] sm:text-3xl">{category.preview.headline}</h3>
+    <p class="max-w-3xl leading-7 text-[var(--text-muted)]">{category.preview.body}</p>
+  </div>
+
+  <div class="grid gap-3 sm:grid-cols-3">
+    {
+      category.preview.stats.map((stat) => (
+        <div class="theme-card-muted rounded-2xl p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">{stat.label}</p>
+          <p class="mt-3 text-2xl font-semibold text-[var(--text-strong)]">{stat.value}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="grid gap-4 2xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)]">
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        category.preview.cards.map((card, index) => (
+          <article class:list={['theme-overflow-safe rounded-3xl border p-5 shadow-[var(--shadow-soft)]', index === 0 ? 'border-[color:color-mix(in_srgb,var(--canvas-tint)_18%,white)] bg-[color:color-mix(in_srgb,var(--canvas-tint)_14%,white)] md:col-span-2' : 'border-[var(--border-subtle)] bg-[var(--surface-strong)]']}>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">{card.state}</p>
+            <h4 class="mt-3 text-lg font-semibold text-[var(--text-strong)]">{card.title}</h4>
+            <p class="mt-3 leading-7 text-[var(--text-muted)]">{card.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="theme-card theme-gradient-panel theme-overflow-safe rounded-3xl p-5">
+      <div class="mb-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Interaction flow</p>
+          <h4 class="mt-2 text-lg font-semibold text-[var(--text-strong)]">Reusable checkpoints</h4>
+        </div>
+        <span class="h-10 w-10 rounded-2xl border border-[color:color-mix(in_srgb,var(--canvas-tint)_16%,white)] bg-[color:color-mix(in_srgb,var(--canvas-tint)_16%,white)]"></span>
+      </div>
+      <ol class="space-y-4">
+        {
+          category.preview.checkpoints.map((item, index) => (
+            <li class="flex gap-4">
+              <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--canvas-tint)_24%,white)] text-sm font-semibold text-[var(--text-strong)]">
+                {index + 1}
+              </span>
+              <span class="leading-7 text-[var(--text-muted)]">{item}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

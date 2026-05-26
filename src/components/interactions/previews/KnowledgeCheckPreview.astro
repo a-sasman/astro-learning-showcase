@@ -1,0 +1,95 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../../data/playground';
+import PreviewShell from '../PreviewShell.astro';
+
+const { interaction, contexts } = Astro.props as {
+  interaction: LearningInteraction;
+  contexts: PreviewContext[];
+};
+
+const answers = [
+  {
+    id: '1',
+    label: 'Move straight to a detailed explanation before checking the need.',
+    feedback: 'This creates information overload too early. A stronger path is to clarify the need before adding detail.'
+  },
+  {
+    id: '2',
+    label: 'Ask a concise clarifying question, then tailor the response.',
+    feedback: 'Correct. The learner earns context first, which makes the follow-up feel more relevant and confident.'
+  },
+  {
+    id: '3',
+    label: 'Pause the interaction and defer until a supervisor arrives.',
+    feedback: 'Sometimes escalation is useful, but here it slows learning and misses a reasonable practice opportunity.'
+  }
+];
+---
+
+<div data-interaction-component="knowledge-check">
+  <PreviewShell interaction={interaction} contexts={contexts} slotLabel="Knowledge Check">
+    <div class="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_minmax(18rem,19rem)]">
+      <article class="theme-card theme-overflow-safe rounded-[1.75rem] p-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Question 01</p>
+        <h4 class="mt-3 text-2xl font-semibold text-[var(--text-strong)]">Which response best supports a confident learner experience in this moment?</h4>
+        <p class="mt-4 max-w-3xl leading-7 text-[var(--text-muted)]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Choose the option that balances clarity, learner agency, and applied judgment.</p>
+
+        <div class="mt-6 grid gap-3">
+          {
+            answers.map((answer) => (
+              <button type="button" data-answer-trigger data-answer-id={answer.id} class="theme-readable min-w-0 w-full rounded-[1.5rem] border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm leading-6 text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-strong)] hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--playground-context)]">
+                {answer.label}
+              </button>
+            ))
+          }
+        </div>
+      </article>
+
+      {
+        answers.map((answer) => (
+          <aside data-answer-feedback data-answer-id={answer.id} hidden class="theme-card theme-gradient-panel theme-overflow-safe theme-readable rounded-[1.75rem] p-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--playground-context)]">Immediate feedback</p>
+            <h4 class="mt-3 text-xl font-semibold text-[var(--text-strong)]">Review the reasoning</h4>
+            <p class="mt-4 leading-7 text-[var(--text-muted)]">{answer.feedback}</p>
+          </aside>
+        ))
+      }
+      <aside data-answer-feedback-empty class="theme-card-muted theme-overflow-safe rounded-[1.75rem] border-dashed p-5 text-sm leading-6 text-[var(--text-muted)]">
+        Select an answer to preview the feedback state.
+      </aside>
+    </div>
+  </PreviewShell>
+</div>
+
+<script>
+  document.querySelectorAll('[data-interaction-component="knowledge-check"]').forEach((root) => {
+    const triggers = Array.from(root.querySelectorAll('[data-answer-trigger]'));
+    const panels = Array.from(root.querySelectorAll('[data-answer-feedback]'));
+    const empty = root.querySelector('[data-answer-feedback-empty]');
+
+    const setActive = (id) => {
+      if (empty) empty.hidden = true;
+
+      triggers.forEach((trigger) => {
+        const isActive = trigger.getAttribute('data-answer-id') === id;
+        trigger.classList.toggle('border-[var(--playground-context)]', isActive);
+        trigger.classList.toggle('bg-[var(--playground-context-soft)]', isActive);
+        trigger.classList.toggle('text-[var(--text-strong)]', isActive);
+        trigger.classList.toggle('border-[var(--border-subtle)]', !isActive);
+        trigger.classList.toggle('bg-[var(--surface-muted)]', !isActive);
+        trigger.classList.toggle('text-[var(--text-muted)]', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-answer-id') !== id;
+      });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-answer-id');
+        if (id) setActive(id);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,52 @@
+---
+import type { InteractionCategory } from '../../data/categories';
+import CategoryCard from './CategoryCard.astro';
+
+const { categories } = Astro.props as { categories: InteractionCategory[] };
+const carouselId = `category-carousel-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="space-y-6" data-reveal>
+  <div class="flex items-end justify-between gap-4">
+    <div class="max-w-2xl space-y-3">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">Interaction categories</p>
+      <h2 class="text-3xl font-semibold tracking-tight text-[var(--text-strong)] sm:text-4xl">Placeholder cards ready for expansion.</h2>
+      <p class="leading-7 text-[var(--text-muted)]">Each category is modeled from shared data so future interactions can be added to the showcase without reworking the page structure.</p>
+    </div>
+  </div>
+
+  <div id={carouselId} class="splide" aria-label="Interaction category showcase">
+    <div class="splide__track overflow-visible">
+      <ul class="splide__list">
+        {
+          categories.map((category) => (
+            <li class="splide__slide">
+              <CategoryCard category={category} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ carouselId }}>
+  import Splide from '@splidejs/splide';
+
+  const root = document.getElementById(carouselId);
+
+  if (root) {
+    new Splide(root, {
+      type: 'loop',
+      gap: '1rem',
+      perPage: 3,
+      perMove: 1,
+      pagination: false,
+      arrows: true,
+      breakpoints: {
+        1024: { perPage: 2 },
+        768: { perPage: 1.15, gap: '0.875rem' }
+      }
+    }).mount();
+  }
+</script>

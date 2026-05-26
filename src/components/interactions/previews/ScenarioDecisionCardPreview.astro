@@ -1,0 +1,108 @@
+---
+import type { LearningInteraction, PreviewContext } from '../../../data/playground';
+import PreviewShell from '../PreviewShell.astro';
+
+const { interaction, contexts } = Astro.props as {
+  interaction: LearningInteraction;
+  contexts: PreviewContext[];
+};
+
+const choices = [
+  {
+    id: '1',
+    label: 'Lead with a quick, generic answer',
+    outcome: 'Fast but shallow. The learner resolves the moment quickly, yet misses the deeper need behind the question.',
+    tone: 'Near miss'
+  },
+  {
+    id: '2',
+    label: 'Ask one clarifying question before recommending',
+    outcome: 'Stronger judgment. The learner slows down briefly, gains context, and responds with more relevance and confidence.',
+    tone: 'Best choice'
+  },
+  {
+    id: '3',
+    label: 'Hand the decision off immediately',
+    outcome: 'Safe but dependent. The learner avoids risk, though they also miss a chance to practice applied confidence.',
+    tone: 'Supportive fallback'
+  }
+];
+---
+
+<div data-interaction-component="scenario-decision-card">
+  <PreviewShell interaction={interaction} contexts={contexts} slotLabel="Scenario Decision Card">
+    <div class="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_minmax(18rem,20rem)]">
+      <article class="theme-card theme-gradient-panel theme-overflow-safe rounded-[1.75rem] p-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">Scenario prompt</p>
+        <h4 class="mt-3 text-2xl font-semibold text-[var(--text-strong)]">A learner faces a high-stakes but everyday decision moment.</h4>
+        <p class="mt-4 max-w-3xl leading-7 text-[var(--text-muted)]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer id neque in eros fermentum pharetra. Choose the response that best balances confidence, clarity, and learner support.</p>
+
+        <div class="mt-6 grid gap-3">
+          {
+            choices.map((choice, index) => (
+              <button
+                type="button"
+                data-scenario-choice
+                data-choice-id={choice.id}
+                aria-pressed={index === 1 ? 'true' : 'false'}
+                class:list={[
+                  'theme-readable min-w-0 w-full rounded-[1.5rem] border px-4 py-4 text-left text-sm leading-6 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--playground-context)]',
+                  index === 1
+                    ? 'border-[var(--playground-context)] bg-[var(--playground-context-soft)] text-[var(--text-strong)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--surface-strong)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-strong)]'
+                ]}
+              >
+                <span class="block text-sm font-semibold">{choice.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </article>
+
+      {
+        choices.map((choice, index) => (
+          <aside data-scenario-outcome data-choice-id={choice.id} hidden={index !== 1} class="theme-card theme-overflow-safe theme-readable rounded-[1.75rem] p-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--playground-context)]">{choice.tone}</p>
+            <h4 class="mt-3 text-xl font-semibold text-[var(--text-strong)]">Outcome feedback</h4>
+            <p class="mt-4 leading-7 text-[var(--text-muted)]">{choice.outcome}</p>
+            <div class="theme-card-muted theme-overflow-safe mt-5 rounded-2xl p-4">
+              <p class="text-sm font-semibold text-[var(--text-strong)]">Coach note</p>
+              <p class="mt-2 text-sm leading-6 text-[var(--text-muted)]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque porttitor nisi eu lectus elementum, at viverra velit feugiat.</p>
+            </div>
+          </aside>
+        ))
+      }
+    </div>
+  </PreviewShell>
+</div>
+
+<script>
+  document.querySelectorAll('[data-interaction-component="scenario-decision-card"]').forEach((root) => {
+    const choices = Array.from(root.querySelectorAll('[data-scenario-choice]'));
+    const outcomes = Array.from(root.querySelectorAll('[data-scenario-outcome]'));
+
+    const setActive = (id) => {
+      choices.forEach((choice) => {
+        const isActive = choice.getAttribute('data-choice-id') === id;
+        choice.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        choice.classList.toggle('border-[var(--playground-context)]', isActive);
+        choice.classList.toggle('bg-[var(--playground-context-soft)]', isActive);
+        choice.classList.toggle('text-[var(--text-strong)]', isActive);
+        choice.classList.toggle('border-[var(--border-subtle)]', !isActive);
+        choice.classList.toggle('bg-[var(--surface-strong)]', !isActive);
+        choice.classList.toggle('text-[var(--text-muted)]', !isActive);
+      });
+
+      outcomes.forEach((outcome) => {
+        outcome.hidden = outcome.getAttribute('data-choice-id') !== id;
+      });
+    };
+
+    choices.forEach((choice) => {
+      choice.addEventListener('click', () => {
+        const id = choice.getAttribute('data-choice-id');
+        if (id) setActive(id);
+      });
+    });
+  });
+</script>

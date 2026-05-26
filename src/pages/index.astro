@@ -1,17 +1,24 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BranchingScenariosSection from '../components/showcase/BranchingScenariosSection.astro';
+import DisplayInteractionsSection from '../components/showcase/DisplayInteractionsSection.astro';
+import LibraryIntro from '../components/showcase/LibraryIntro.astro';
+import LayoutsSection from '../components/showcase/LayoutsSection.astro';
+import QuizChallengeSection from '../components/showcase/QuizChallengeSection.astro';
+import ShowcaseSectionNav from '../components/showcase/ShowcaseSectionNav.astro';
+import VideoAudioSection from '../components/showcase/VideoAudioSection.astro';
+import { showcaseTabs } from '../data/showcase-tabs';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Digital Learning Experience Library"
+  description="Premium digital learning experience gallery built in Astro and Tailwind CSS for layouts, interactions, scenarios, and media concepts."
+>
+  <LibraryIntro />
+  <ShowcaseSectionNav tabs={showcaseTabs} />
+  <LayoutsSection />
+  <DisplayInteractionsSection />
+  <QuizChallengeSection />
+  <BranchingScenariosSection />
+  <VideoAudioSection />
+</BaseLayout>

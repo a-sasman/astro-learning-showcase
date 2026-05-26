@@ -1,0 +1,38 @@
+<script>
+  import Lenis from 'lenis';
+  import gsap from 'gsap';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      syncTouch: false
+    });
+
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+
+    requestAnimationFrame(raf);
+  }
+
+  const revealElements = document.querySelectorAll('[data-reveal]');
+
+  if (!prefersReducedMotion && revealElements.length) {
+    gsap.set(revealElements, { autoAlpha: 0, y: 28 });
+
+    revealElements.forEach((element, index) => {
+      gsap.to(element, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.85,
+        delay: index * 0.04,
+        ease: 'power3.out',
+        scrollTrigger: undefined
+      });
+    });
+  }
+</script>

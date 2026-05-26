@@ -1,0 +1,18 @@
+---
+type Props = {
+  tone?: 'default' | 'accent' | 'muted';
+  class?: string;
+};
+
+const { tone = 'default', class: className = '' } = Astro.props as Props;
+
+const tones = {
+  default: 'border border-[var(--border-subtle)] bg-[var(--surface-strong)] text-[var(--text-strong)]',
+  accent: 'border border-[color:color-mix(in_srgb,var(--brand-accent)_26%,white)] bg-[var(--accent-soft)] text-[var(--accent-strong)]',
+  muted: 'border border-transparent bg-[var(--surface-muted)] text-[var(--text-muted)]'
+};
+---
+
+<span class:list={['inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-[0.12em] uppercase', tones[tone], className]}>
+  <slot />
+</span>

@@ -1,0 +1,267 @@
+---
+import PlaygroundInteractionPreview from '../interactions/PlaygroundInteractionPreview.astro';
+import { playgroundInteractions, previewContexts } from '../../data/playground';
+import ShowcaseEntry from './ShowcaseEntry.astro';
+import ShowcaseSectionHeader from './ShowcaseSectionHeader.astro';
+
+const getInteraction = (id: string) => playgroundInteractions.find((interaction) => interaction.id === id)!;
+---
+
+<section id="quiz-challenge" data-showcase-panel class="theme-section mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+  <ShowcaseSectionHeader
+    eyebrow="Quiz / Challenge"
+    title="Assessment-style showcases that feel integrated into the experience."
+    description="These entries emphasize coaching, clarity, and polished interaction states rather than basic test-card layouts."
+  />
+
+  <div class="mt-10 space-y-10">
+    <ShowcaseEntry
+      title="Knowledge Check"
+      description="A short in-flow assessment moment with immediate feedback and a course-friendly visual tone."
+      whenToUse="Use for module checkpoints, reinforcement moments, or low-friction validation before the learner moves on."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('knowledge-check')} contexts={previewContexts} />
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Single Choice with Instant Feedback"
+      description="A direct question-and-response pattern that rewards clarity and fast coaching rather than heavy scoring language."
+      whenToUse="Use when you want a quick, supportive answer check without turning the lesson into a formal exam."
+    >
+      <article class="grid gap-6 lg:grid-cols-2" data-quiz-studio>
+        <div class="space-y-3">
+          <button type="button" data-quiz-choice="1" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm leading-6 text-[var(--text-strong)]">
+            Open with the instruction all at once and trust the learner to sort it out.
+          </button>
+          <button type="button" data-quiz-choice="2" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm leading-6 text-[var(--text-strong)]">
+            Introduce the task briefly, then reveal support only when it becomes useful.
+          </button>
+          <button type="button" data-quiz-choice="3" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-4 text-left text-sm leading-6 text-[var(--text-strong)]">
+            Skip explanation and send the learner straight to final scoring.
+          </button>
+        </div>
+        <div class="rounded-[1.8rem] border border-dashed border-[var(--border)] bg-white/70 p-5 text-sm leading-7 text-[var(--text-muted)]" data-quiz-feedback>
+          Select a response to preview the feedback tone.
+        </div>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Select the Correct Badge"
+      description="Turn completion or competency recognition into a quick visual choice instead of another plain quiz option list."
+      whenToUse="Use for capability levels, achievement states, post-activity recognition, or lightweight judgment checks."
+    >
+      <article class="space-y-4" data-badge-studio>
+        <div class="grid grid-cols-3 gap-3">
+          <button type="button" data-badge-choice="awareness" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-5 text-center text-sm font-medium text-[var(--text-strong)]">
+            Awareness
+          </button>
+          <button type="button" data-badge-choice="applied" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-5 text-center text-sm font-medium text-[var(--text-strong)]">
+            Applied
+          </button>
+          <button type="button" data-badge-choice="mentor" class="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-5 text-center text-sm font-medium text-[var(--text-strong)]">
+            Mentor
+          </button>
+        </div>
+        <div class="rounded-[1.5rem] border border-dashed border-[var(--border)] bg-white/70 p-4 text-sm leading-7 text-[var(--text-muted)]" data-badge-feedback>
+          Choose the most suitable completion badge for a learner who can apply the skill independently.
+        </div>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Checklist / Reflection"
+      description="A low-pressure reflective interaction that lets the learner acknowledge readiness, confidence, or next-step understanding."
+      whenToUse="Use before completion, after media lessons, or during reflective modules where self-assessment matters."
+    >
+      <article class="space-y-4" data-reflection-studio>
+        <div class="space-y-3">
+          <label class="flex items-start gap-3 rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-[var(--accent)]" data-reflection-check />
+            <span class="text-sm leading-6 text-[var(--text-strong)]">I can explain the purpose of the interaction in one sentence.</span>
+          </label>
+          <label class="flex items-start gap-3 rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-[var(--accent)]" data-reflection-check />
+            <span class="text-sm leading-6 text-[var(--text-strong)]">I know when to use feedback immediately versus later.</span>
+          </label>
+          <label class="flex items-start gap-3 rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-[var(--accent)]" data-reflection-check />
+            <span class="text-sm leading-6 text-[var(--text-strong)]">I can describe one design refinement I would present to stakeholders.</span>
+          </label>
+        </div>
+        <p class="text-sm leading-7 text-[var(--text-muted)]" data-reflection-note>
+          Check each reflection item to preview a low-pressure course completion moment.
+        </p>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Ordering"
+      description="Ask the learner to sequence a process, conversation flow, or task order in a way that feels more active than a static list."
+      whenToUse="Use for workflow training, process steps, judgment sequencing, or challenge-based reinforcement."
+    >
+      <article class="space-y-4" data-ordering-studio>
+        <div class="space-y-3" data-ordering-list>
+          <div class="flex items-center justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3" data-ordering-item="feedback">
+            <span class="text-sm font-medium text-[var(--text-strong)]">Reveal the feedback state</span>
+            <div class="flex gap-2">
+              <button type="button" class="rounded-full border border-[var(--border)] px-2 py-1 text-xs" data-order-up>Up</button>
+              <button type="button" class="rounded-full border border-[var(--border)] px-2 py-1 text-xs" data-order-down>Down</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3" data-ordering-item="prompt">
+            <span class="text-sm font-medium text-[var(--text-strong)]">Present the scenario prompt</span>
+            <div class="flex gap-2">
+              <button type="button" class="rounded-full border border-[var(--border)] px-2 py-1 text-xs" data-order-up>Up</button>
+              <button type="button" class="rounded-full border border-[var(--border)] px-2 py-1 text-xs" data-order-down>Down</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3" data-ordering-item="choice">
+            <span class="text-sm font-medium text-[var(--text-strong)]">Let the learner choose a response</span>
+            <div class="flex gap-2">
+              <button type="button" class="rounded-full border border-[var(--border)] px-2 py-1 text-xs" data-order-up>Up</button>
+              <button type="button" class="rounded-full border border-[var(--border)] px-2 py-1 text-xs" data-order-down>Down</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" class="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-medium text-[var(--text-strong)]" data-order-check>
+            Check order
+          </button>
+          <p class="text-sm leading-7 text-[var(--text-muted)]" data-order-feedback>
+            Arrange the steps into a learner-friendly sequence.
+          </p>
+        </div>
+      </article>
+    </ShowcaseEntry>
+
+    <ShowcaseEntry
+      title="Matching"
+      description="Build associative understanding by asking the learner to connect related concepts, definitions, responses, or benefits."
+      whenToUse="Use for terminology, cue-to-response practice, feature-to-benefit mapping, and recognition-based reinforcement."
+    >
+      <PlaygroundInteractionPreview interaction={getInteraction('matching-activity')} contexts={previewContexts} />
+    </ShowcaseEntry>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-quiz-studio]').forEach((root) => {
+    const quizChoices = Array.from(root.querySelectorAll('[data-quiz-choice]'));
+    const quizFeedback = root.querySelector('[data-quiz-feedback]');
+
+    const quizMessages = {
+      '1': 'Too abrupt. Learners benefit from structure, especially when the challenge is new.',
+      '2': 'Best choice. Guidance arrives at the right moment, which keeps the assessment clear without overloading the screen.',
+      '3': 'This makes the challenge feel punitive. A premium course still coaches the learner through the moment.'
+    };
+
+    const updateChoiceState = (choices, activeValue, attribute) => {
+      choices.forEach((choice) => {
+        const isActive = choice.getAttribute(attribute) === activeValue;
+        choice.classList.toggle('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', isActive);
+        choice.classList.toggle('bg-[var(--accent-soft)]', isActive);
+      });
+    };
+
+    quizChoices.forEach((choice) => {
+      choice.addEventListener('click', () => {
+        const value = choice.getAttribute('data-quiz-choice');
+        if (!value || !quizFeedback) return;
+        updateChoiceState(quizChoices, value, 'data-quiz-choice');
+        quizFeedback.textContent = quizMessages[value];
+        quizFeedback.classList.add('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', 'bg-[var(--accent-soft)]');
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-badge-studio]').forEach((root) => {
+    const badgeChoices = Array.from(root.querySelectorAll('[data-badge-choice]'));
+    const badgeFeedback = root.querySelector('[data-badge-feedback]');
+
+    const badgeMessages = {
+      awareness: 'Awareness is slightly too early. This learner can do more than recognize the concept.',
+      applied: 'Correct. Applied fits a learner who can use the skill independently in context.',
+      mentor: 'Strong badge, but too advanced for this state. Mentor implies coaching others, not just individual fluency.'
+    };
+
+    const updateChoiceState = (choices, activeValue, attribute) => {
+      choices.forEach((choice) => {
+        const isActive = choice.getAttribute(attribute) === activeValue;
+        choice.classList.toggle('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', isActive);
+        choice.classList.toggle('bg-[var(--accent-soft)]', isActive);
+      });
+    };
+
+    badgeChoices.forEach((choice) => {
+      choice.addEventListener('click', () => {
+        const value = choice.getAttribute('data-badge-choice');
+        if (!value || !badgeFeedback) return;
+        updateChoiceState(badgeChoices, value, 'data-badge-choice');
+        badgeFeedback.textContent = badgeMessages[value];
+        badgeFeedback.classList.add('border-[color:color-mix(in_srgb,var(--accent)_24%,white)]', 'bg-[var(--accent-soft)]');
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-reflection-studio]').forEach((root) => {
+    const reflectionChecks = Array.from(root.querySelectorAll('[data-reflection-check]'));
+    const reflectionNote = root.querySelector('[data-reflection-note]');
+
+    const updateReflection = () => {
+      if (!reflectionNote) return;
+      const completed = reflectionChecks.filter((input) => input.checked).length;
+      if (!completed) {
+        reflectionNote.textContent = 'Check each reflection item to preview a low-pressure course completion moment.';
+        return;
+      }
+      if (completed < reflectionChecks.length) {
+        reflectionNote.textContent = `${completed} of ${reflectionChecks.length} reflections noted. This works well as a calm self-check before completion.`;
+        return;
+      }
+      reflectionNote.textContent = 'All reflection points complete. The lesson can now transition into an action plan or completion state.';
+    };
+
+    reflectionChecks.forEach((input) => input.addEventListener('change', updateReflection));
+  });
+
+  document.querySelectorAll('[data-ordering-studio]').forEach((root) => {
+    const orderingList = root.querySelector('[data-ordering-list]');
+    const orderFeedback = root.querySelector('[data-order-feedback]');
+    const orderCheck = root.querySelector('[data-order-check]');
+
+    const getItems = () => Array.from(orderingList?.querySelectorAll('[data-ordering-item]') ?? []);
+
+    const moveItem = (item, direction) => {
+      if (!orderingList) return;
+      const sibling = direction === 'up' ? item.previousElementSibling : item.nextElementSibling;
+      if (!sibling) return;
+
+      if (direction === 'up') {
+        orderingList.insertBefore(item, sibling);
+      } else {
+        orderingList.insertBefore(sibling, item);
+      }
+    };
+
+    orderingList?.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      const item = target.closest('[data-ordering-item]');
+      if (!item) return;
+      if (target.hasAttribute('data-order-up')) moveItem(item, 'up');
+      if (target.hasAttribute('data-order-down')) moveItem(item, 'down');
+    });
+
+    orderCheck?.addEventListener('click', () => {
+      const order = getItems().map((item) => item.getAttribute('data-ordering-item')).join(',');
+      const correctOrder = 'prompt,choice,feedback';
+      if (!orderFeedback) return;
+      if (order === correctOrder) {
+        orderFeedback.textContent = 'Correct. Present the context, let the learner decide, then coach the outcome.';
+      } else {
+        orderFeedback.textContent = 'Not quite yet. The sequence should guide the learner from setup to choice to feedback.';
+      }
+    });
+  });
+</script>
