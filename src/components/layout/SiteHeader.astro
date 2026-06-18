@@ -1,13 +1,12 @@
 ---
 import BrandMark from '../ui/BrandMark.astro';
-import ButtonLink from '../ui/ButtonLink.astro';
 
 const pathname = Astro.url.pathname;
 const links = [
-  { href: '/', label: 'Showroom' },
-  { href: '/playground', label: 'Playground' },
-  { href: '/simulation', label: 'Scenario Demo' },
-  { href: '/categories', label: 'Library' }
+  { href: '/', label: 'Library' },
+  { href: '/#knowledge-checks', label: 'Knowledge Checks' },
+  { href: '/#product-discovery', label: 'Product Discovery' },
+  { href: '/#branching-scenarios', label: 'Scenarios' }
 ];
 ---
 
@@ -28,10 +27,6 @@ const links = [
         }
       </nav>
 
-      <div class="hidden items-center gap-3 sm:flex">
-        <ButtonLink href="/playground" variant="secondary">Open Live Previews</ButtonLink>
-      </div>
-
       <details class="group relative lg:hidden">
         <summary class="theme-focusable flex cursor-pointer list-none items-center gap-2 rounded-full border border-[var(--border)] bg-white/80 px-4 py-2 text-sm font-semibold text-[var(--text-strong)] shadow-[var(--shadow-soft)] backdrop-blur">
           Menu
@@ -45,9 +40,6 @@ const links = [
                 </a>
               ))
             }
-            <ButtonLink href="/playground" variant="secondary" class="mt-2 justify-center">
-              Open Live Previews
-            </ButtonLink>
           </nav>
         </div>
       </details>

@@ -1,24 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BranchingScenariosSection from '../components/showcase/BranchingScenariosSection.astro';
-import DisplayInteractionsSection from '../components/showcase/DisplayInteractionsSection.astro';
-import LibraryIntro from '../components/showcase/LibraryIntro.astro';
-import LayoutsSection from '../components/showcase/LayoutsSection.astro';
-import QuizChallengeSection from '../components/showcase/QuizChallengeSection.astro';
-import ShowcaseSectionNav from '../components/showcase/ShowcaseSectionNav.astro';
-import VideoAudioSection from '../components/showcase/VideoAudioSection.astro';
-import { showcaseTabs } from '../data/showcase-tabs';
+import InteractionLibraryExperience from '../components/library/InteractionLibraryExperience.astro';
+import { interactionLibraryCategories } from '../data/interaction-library';
 ---
 
 <BaseLayout
   title="Digital Learning Experience Library"
-  description="Premium digital learning experience gallery built in Astro and Tailwind CSS for layouts, interactions, scenarios, and media concepts."
+  description="A warm, easy-to-scan TFG learning library for reusable digital interaction patterns, categories, and reference ideas."
 >
-  <LibraryIntro />
-  <ShowcaseSectionNav tabs={showcaseTabs} />
-  <LayoutsSection />
-  <DisplayInteractionsSection />
-  <QuizChallengeSection />
-  <BranchingScenariosSection />
-  <VideoAudioSection />
+  <InteractionLibraryExperience categories={interactionLibraryCategories} />
 </BaseLayout>
